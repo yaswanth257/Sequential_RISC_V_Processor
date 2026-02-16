@@ -1,5 +1,3 @@
-// checked(correct)
-
 module barrel_sll(
     input [63:0] in,
     input [63:0] shift_amount,
@@ -49,9 +47,6 @@ muxlayer64 layer5 (
 
 assign carry = 0;
 assign overflow = 0;
-iszero zero_inst (
-    .a(out),
-    .zero(zero)
-);
+assign zero = (out == 64'd0);
 
 endmodule

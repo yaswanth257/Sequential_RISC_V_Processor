@@ -1,8 +1,8 @@
-`include "full_adder.v"
-`include "adder.v"
-`include "subtractor.v"
-`include "and.v"
-`include "or.v"
+// `include "full_adder.v"
+// `include "adder.v"
+// `include "subtractor.v"
+// `include "and.v"
+// `include "or.v"
 
 module alu(
     input  [63:0] a,

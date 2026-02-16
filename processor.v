@@ -1,13 +1,18 @@
 `include "alu/alu.v"
+`include "alu/alu_control.v"
 `include "register.v"
 `include "instruction_mem.v"
 `include "control.v"
-`include "alu/adder.v"
+`include "data_memory.v"
 `include "pc.v"
 `include "mux.v"
 `include "alu/barrel_sll.v"
 `include "immediate_gen.v"
-
+`include "alu/full_adder.v"
+`include "alu/adder.v"
+`include "alu/subtractor.v"
+`include "alu/and.v"
+`include "alu/or.v"
 module processor(
     input wire clk,
     input wire reset
@@ -31,7 +36,7 @@ wire [63:0] mux_pc_input1;
 
 adder pc_adder_normal(
     .a(pc_current),
-    .b({61{1'b0}, 3'b100}), //increment by 4 to get the next instruction address
+    .b(64'd4), //increment by 4 to get the next instruction address
     .cin(1'b0),
     .sum(mux_pc_input0), //next instruction address
     .cout(),
@@ -86,16 +91,19 @@ register register_file(
 wire [63:0] immediate; //immediate generator output
 
 immediate_gen immediate_generator(
-    .instruction(instruction),
-    .immediate(immediate) //connected to ALU input for immediate instructions
+    .instr(instruction),
+    .imm(immediate) //connected to ALU input for immediate instructions
 );
 
 wire [63:0] sll_output; //connected to adder input for branch instructions
 
 barrel_sll shifter(
     .in(immediate), //sign extended immediate
-    .shift_amount({63{1'b0},1'b1}), //shift by 1 for branch target address calculation
-    .out(sll_output) //connected to pc_adder_branch input for branch type instructions
+    .shift_amount(64'd1), //shift by 1 for branch target address calculation
+    .out(sll_output), //connected to pc_adder_branch input for branch type instructions
+    .carry(),
+    .overflow(),
+    .zero()
 );
 
 adder pc_adder_branch(
@@ -121,8 +129,9 @@ wire [3:0] alu_opcode; //ALU control unit output
 
 alu_control alu_control_unit(
     .ALUOp(ALUOp), //controls the type of ALU operation based on instruction type
-    .opcode(instruction[6:0]), //opcode from instruction
-    .alu_opcode(alu_opcode)
+    .funct3(instruction[14:12]), //funct3 field from instruction
+    .funct7_bit(instruction[30]), //bit 30 of instruction (funct7[5])
+    .ALUControl(alu_opcode)
 );
 
 alu alu_unit(
@@ -130,13 +139,14 @@ alu alu_unit(
     .b(alu_input_b), //connected to ALU input mux output
     .opcode(alu_opcode), //connected to control unit output
     .result(alu_result),
-    .zero(zero_flag) //connected to control unit for branch decisions
+    .zero_flag(zero_flag) //connected to control unit for branch decisions
 );
 
 wire [63:0] data_memory_read_data;
 
 data_memory data_mem(
     .clk(clk),
+    .reset(reset),
     .MemRead(MemRead), //control signal for load instructions
     .MemWrite(MemWrite), //control signal for store instructions
     .address(alu_result), //connected to ALU result

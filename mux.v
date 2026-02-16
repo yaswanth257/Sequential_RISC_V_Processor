@@ -71,11 +71,10 @@ module mux32to1x64(
     output wire [63:0] out
 );
 
-    genvar i;
+    genvar i,j;
     generate
         for (i = 0; i < 64; i = i + 1) begin : mux_loop
             wire [31:0] in_bit;
-            integer j;
             for (j = 0; j < 32; j = j + 1) begin
                 assign in_bit[j] = in[j][i];
             end
@@ -95,7 +94,7 @@ genvar i;
 generate
     for (i=0;i<64;i=i+1) begin
         mux2to1 mux_inst (
-            .select(select),
+            .sel(select),
             .in0(in0[i]),
             .in1(in1[i]),
             .out(out[i])
