@@ -1,4 +1,8 @@
-module control(input wire[6:0]opcode,output reg Branch,MemRead,MemtoReg,MemWrite,ALUSrc,RegWrite,output reg [1:0]ALUOp);
+module control(
+    input wire [6:0] opcode,
+    output reg Branch,MemRead,MemtoReg,MemWrite,ALUSrc,RegWrite,
+    output reg [1:0]ALUOp
+);
     //assuming '00' is strict add '01' is strict subtract and '10' is for choosing R-type like and/or/sub/add.(depending on fun3 and fun7)
     always @(*) begin
         case (opcode)

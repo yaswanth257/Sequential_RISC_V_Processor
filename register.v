@@ -1,4 +1,3 @@
-`include "mux.v"
 module register(
     input wire RegWrite,
     input wire clk,
@@ -11,13 +10,33 @@ module register(
 );
 
     reg [63:0] reg_file [31:0];
+    integer file_handle;
+    integer i;
+
+    initial begin
+        file_handle = $fopen("registers.txt", "w");
+        for (i = 0; i < 32; i = i + 1) begin
+            reg_file[i] = 64'd0;
+        end
+    end
+
+    assign read_data1 = reg_file[read_register1];
+    assign read_data2 = reg_file[read_register2];
     
-    read_data1 = assign reg_file[read_register1]; 
-    read_data2 = assign reg_file[read_register2]; 
     always @(posedge clk) begin 
         if (RegWrite) begin 
             reg_file[write_register] <= write_data; 
-        reg_file[0] <= 64'd0; // x0 is always 0
+            reg_file[0] <= 64'd0; // x0 is always 0
+            
+            //write all 32 registersinto the file
+            for (i = 0; i < 32; i = i + 1) begin
+                if (i == write_register && i != 0)
+                    $fwrite(file_handle, "x%02d: %016h\n", i, write_data);
+                else
+                    $fwrite(file_handle, "x%02d: %016h\n", i, reg_file[i]);
+            end
+            $fwrite(file_handle, "\n");
+            $fflush(file_handle);
         end 
     end
 

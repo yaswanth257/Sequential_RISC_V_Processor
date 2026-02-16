@@ -3,7 +3,7 @@
 module instruction_mem(
     input wire clk,
     input wire reset,
-    input wire [63:0] addr,
+    input wire [63:0] address,
     output reg [31:0] instr
 );
 
@@ -20,7 +20,7 @@ module instruction_mem(
             // for a given address computes 4 bytes into 32-bit instruction (big-endian)
             // at each address we have 8 bits(1 byte)
             // at each clock cycle we read 4 bytes to form a complete instruction
-            instr <= {mem[addr], mem[addr+1], mem[addr+2], mem[addr+3]};
+            instr <= {mem[address], mem[address+1], mem[address+2], mem[address+3]};
         end
     end
 
