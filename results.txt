@@ -1,0 +1,1679 @@
+WARNING: ./instruction_mem.v:13: $readmemh(instructions.txt): Not enough words in the file for the requested range [0:4095].
+
+========================================
+   RISC-V PROCESSOR SIMULATION START
+========================================
+
+========================================
+CYCLE 1 | Time: 11000 ns
+========================================
+PC (next): 0x4 (4)
+INSTRUCTION 0:                                                        addi x1, x0, 10         # x1 = 10
+Machine Code: 0x00a00093
+
+--- Control Signals ---
+Branch=0 MemRead=0 MemtoReg=0 MemWrite=0 ALUSrc=1 RegWrite=1 ALUOp=00
+ALU Opcode: 0x0, Zero Flag: 0
+
+--- ALU Information ---
+ALU Input A: 0x0000000000000000 (0)
+ALU Input B: 0x000000000000000a (10)
+ALU Result:  0x000000000000000a (10)
+
+--- Register File (Non-Zero) ---
+
+
+========================================
+CYCLE 2 | Time: 31000 ns
+========================================
+PC (next): 0x8 (8)
+INSTRUCTION 1:                                                        addi x2, x0, 20         # x2 = 20
+Machine Code: 0x01400113
+
+--- Control Signals ---
+Branch=0 MemRead=0 MemtoReg=0 MemWrite=0 ALUSrc=1 RegWrite=1 ALUOp=00
+ALU Opcode: 0x0, Zero Flag: 0
+
+--- ALU Information ---
+ALU Input A: 0x0000000000000000 (0)
+ALU Input B: 0x0000000000000014 (20)
+ALU Result:  0x0000000000000014 (20)
+
+--- Register File (Non-Zero) ---
+x01 = 0x000000000000000a (10)
+
+
+========================================
+CYCLE 3 | Time: 51000 ns
+========================================
+PC (next): 0xc (12)
+INSTRUCTION 2:                                                        addi x3, x0, -5         # x3 = -5
+Machine Code: 0xffb00193
+
+--- Control Signals ---
+Branch=0 MemRead=0 MemtoReg=0 MemWrite=0 ALUSrc=1 RegWrite=1 ALUOp=00
+ALU Opcode: 0x0, Zero Flag: 0
+
+--- ALU Information ---
+ALU Input A: 0x0000000000000000 (0)
+ALU Input B: 0xfffffffffffffffb (-5)
+ALU Result:  0xfffffffffffffffb (-5)
+
+--- Register File (Non-Zero) ---
+x01 = 0x000000000000000a (10)
+x02 = 0x0000000000000014 (20)
+
+
+========================================
+CYCLE 4 | Time: 71000 ns
+========================================
+PC (next): 0x10 (16)
+INSTRUCTION 3:                                                         addi x4, x0, 0          # x4 = 0
+Machine Code: 0x00000213
+
+--- Control Signals ---
+Branch=0 MemRead=0 MemtoReg=0 MemWrite=0 ALUSrc=1 RegWrite=1 ALUOp=00
+ALU Opcode: 0x0, Zero Flag: 1
+
+--- ALU Information ---
+ALU Input A: 0x0000000000000000 (0)
+ALU Input B: 0x0000000000000000 (0)
+ALU Result:  0x0000000000000000 (0)
+
+--- Register File (Non-Zero) ---
+x01 = 0x000000000000000a (10)
+x02 = 0x0000000000000014 (20)
+x03 = 0xfffffffffffffffb (-5)
+
+
+========================================
+CYCLE 5 | Time: 91000 ns
+========================================
+PC (next): 0x14 (20)
+INSTRUCTION 4:                                                        add x5, x1, x2          # x5 = 30
+Machine Code: 0x002082b3
+
+--- Control Signals ---
+Branch=0 MemRead=0 MemtoReg=0 MemWrite=0 ALUSrc=0 RegWrite=1 ALUOp=10
+ALU Opcode: 0x0, Zero Flag: 0
+
+--- ALU Information ---
+ALU Input A: 0x000000000000000a (10)
+ALU Input B: 0x0000000000000014 (20)
+ALU Result:  0x000000000000001e (30)
+
+--- Register File (Non-Zero) ---
+x01 = 0x000000000000000a (10)
+x02 = 0x0000000000000014 (20)
+x03 = 0xfffffffffffffffb (-5)
+
+
+========================================
+CYCLE 6 | Time: 111000 ns
+========================================
+PC (next): 0x18 (24)
+INSTRUCTION 5:                                                         add x6, x1, x3          # x6 = 5
+Machine Code: 0x00308333
+
+--- Control Signals ---
+Branch=0 MemRead=0 MemtoReg=0 MemWrite=0 ALUSrc=0 RegWrite=1 ALUOp=10
+ALU Opcode: 0x0, Zero Flag: 0
+
+--- ALU Information ---
+ALU Input A: 0x000000000000000a (10)
+ALU Input B: 0xfffffffffffffffb (-5)
+ALU Result:  0x0000000000000005 (5)
+
+--- Register File (Non-Zero) ---
+x01 = 0x000000000000000a (10)
+x02 = 0x0000000000000014 (20)
+x03 = 0xfffffffffffffffb (-5)
+x05 = 0x000000000000001e (30)
+
+
+========================================
+CYCLE 7 | Time: 131000 ns
+========================================
+PC (next): 0x1c (28)
+INSTRUCTION 6:                                              add x7, x0, x1          # x7 = 10 (test x0)
+Machine Code: 0x001003b3
+
+--- Control Signals ---
+Branch=0 MemRead=0 MemtoReg=0 MemWrite=0 ALUSrc=0 RegWrite=1 ALUOp=10
+ALU Opcode: 0x0, Zero Flag: 0
+
+--- ALU Information ---
+ALU Input A: 0x0000000000000000 (0)
+ALU Input B: 0x000000000000000a (10)
+ALU Result:  0x000000000000000a (10)
+
+--- Register File (Non-Zero) ---
+x01 = 0x000000000000000a (10)
+x02 = 0x0000000000000014 (20)
+x03 = 0xfffffffffffffffb (-5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+
+
+========================================
+CYCLE 8 | Time: 151000 ns
+========================================
+PC (next): 0x20 (32)
+INSTRUCTION 7:                                                        sub x8, x2, x1          # x8 = 10
+Machine Code: 0x40110433
+
+--- Control Signals ---
+Branch=0 MemRead=0 MemtoReg=0 MemWrite=0 ALUSrc=0 RegWrite=1 ALUOp=10
+ALU Opcode: 0x8, Zero Flag: 0
+
+--- ALU Information ---
+ALU Input A: 0x0000000000000014 (20)
+ALU Input B: 0x000000000000000a (10)
+ALU Result:  0x000000000000000a (10)
+
+--- Register File (Non-Zero) ---
+x01 = 0x000000000000000a (10)
+x02 = 0x0000000000000014 (20)
+x03 = 0xfffffffffffffffb (-5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+
+
+========================================
+CYCLE 9 | Time: 171000 ns
+========================================
+PC (next): 0x24 (36)
+INSTRUCTION 8:                                                       sub x9, x1, x2          # x9 = -10
+Machine Code: 0x402084b3
+
+--- Control Signals ---
+Branch=0 MemRead=0 MemtoReg=0 MemWrite=0 ALUSrc=0 RegWrite=1 ALUOp=10
+ALU Opcode: 0x8, Zero Flag: 0
+
+--- ALU Information ---
+ALU Input A: 0x000000000000000a (10)
+ALU Input B: 0x0000000000000014 (20)
+ALU Result:  0xfffffffffffffff6 (-10)
+
+--- Register File (Non-Zero) ---
+x01 = 0x000000000000000a (10)
+x02 = 0x0000000000000014 (20)
+x03 = 0xfffffffffffffffb (-5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+
+
+========================================
+CYCLE 10 | Time: 191000 ns
+========================================
+PC (next): 0x28 (40)
+INSTRUCTION 9:                                          sub x10, x5, x5         # x10 = 0 (zero result)
+Machine Code: 0x40528533
+
+--- Control Signals ---
+Branch=0 MemRead=0 MemtoReg=0 MemWrite=0 ALUSrc=0 RegWrite=1 ALUOp=10
+ALU Opcode: 0x8, Zero Flag: 1
+
+--- ALU Information ---
+ALU Input A: 0x000000000000001e (30)
+ALU Input B: 0x000000000000001e (30)
+ALU Result:  0x0000000000000000 (0)
+
+--- Register File (Non-Zero) ---
+x01 = 0x000000000000000a (10)
+x02 = 0x0000000000000014 (20)
+x03 = 0xfffffffffffffffb (-5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+x09 = 0xfffffffffffffff6 (-10)
+
+
+========================================
+CYCLE 11 | Time: 211000 ns
+========================================
+PC (next): 0x2c (44)
+INSTRUCTION 10:                                                       addi x11, x0, 15        # x11 = 15
+Machine Code: 0x00f00593
+
+--- Control Signals ---
+Branch=0 MemRead=0 MemtoReg=0 MemWrite=0 ALUSrc=1 RegWrite=1 ALUOp=00
+ALU Opcode: 0x0, Zero Flag: 0
+
+--- ALU Information ---
+ALU Input A: 0x0000000000000000 (0)
+ALU Input B: 0x000000000000000f (15)
+ALU Result:  0x000000000000000f (15)
+
+--- Register File (Non-Zero) ---
+x01 = 0x000000000000000a (10)
+x02 = 0x0000000000000014 (20)
+x03 = 0xfffffffffffffffb (-5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+x09 = 0xfffffffffffffff6 (-10)
+
+
+========================================
+CYCLE 12 | Time: 231000 ns
+========================================
+PC (next): 0x30 (48)
+INSTRUCTION 11:                                                        addi x12, x0, 7         # x12 = 7
+Machine Code: 0x00700613
+
+--- Control Signals ---
+Branch=0 MemRead=0 MemtoReg=0 MemWrite=0 ALUSrc=1 RegWrite=1 ALUOp=00
+ALU Opcode: 0x0, Zero Flag: 0
+
+--- ALU Information ---
+ALU Input A: 0x0000000000000000 (0)
+ALU Input B: 0x0000000000000007 (7)
+ALU Result:  0x0000000000000007 (7)
+
+--- Register File (Non-Zero) ---
+x01 = 0x000000000000000a (10)
+x02 = 0x0000000000000014 (20)
+x03 = 0xfffffffffffffffb (-5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+x09 = 0xfffffffffffffff6 (-10)
+x11 = 0x000000000000000f (15)
+
+
+========================================
+CYCLE 13 | Time: 251000 ns
+========================================
+PC (next): 0x34 (52)
+INSTRUCTION 12:                                                        and x13, x11, x12       # x13 = 7
+Machine Code: 0x00c5f6b3
+
+--- Control Signals ---
+Branch=0 MemRead=0 MemtoReg=0 MemWrite=0 ALUSrc=0 RegWrite=1 ALUOp=10
+ALU Opcode: 0x7, Zero Flag: 0
+
+--- ALU Information ---
+ALU Input A: 0x000000000000000f (15)
+ALU Input B: 0x0000000000000007 (7)
+ALU Result:  0x0000000000000007 (7)
+
+--- Register File (Non-Zero) ---
+x01 = 0x000000000000000a (10)
+x02 = 0x0000000000000014 (20)
+x03 = 0xfffffffffffffffb (-5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+x09 = 0xfffffffffffffff6 (-10)
+x11 = 0x000000000000000f (15)
+x12 = 0x0000000000000007 (7)
+
+
+========================================
+CYCLE 14 | Time: 271000 ns
+========================================
+PC (next): 0x38 (56)
+INSTRUCTION 13:                                                       and x14, x11, x11       # x14 = 15
+Machine Code: 0x00b5f733
+
+--- Control Signals ---
+Branch=0 MemRead=0 MemtoReg=0 MemWrite=0 ALUSrc=0 RegWrite=1 ALUOp=10
+ALU Opcode: 0x7, Zero Flag: 0
+
+--- ALU Information ---
+ALU Input A: 0x000000000000000f (15)
+ALU Input B: 0x000000000000000f (15)
+ALU Result:  0x000000000000000f (15)
+
+--- Register File (Non-Zero) ---
+x01 = 0x000000000000000a (10)
+x02 = 0x0000000000000014 (20)
+x03 = 0xfffffffffffffffb (-5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+x09 = 0xfffffffffffffff6 (-10)
+x11 = 0x000000000000000f (15)
+x12 = 0x0000000000000007 (7)
+x13 = 0x0000000000000007 (7)
+
+
+========================================
+CYCLE 15 | Time: 291000 ns
+========================================
+PC (next): 0x3c (60)
+INSTRUCTION 14:                                                       or x15, x11, x12        # x15 = 15
+Machine Code: 0x00c5e7b3
+
+--- Control Signals ---
+Branch=0 MemRead=0 MemtoReg=0 MemWrite=0 ALUSrc=0 RegWrite=1 ALUOp=10
+ALU Opcode: 0x6, Zero Flag: 0
+
+--- ALU Information ---
+ALU Input A: 0x000000000000000f (15)
+ALU Input B: 0x0000000000000007 (7)
+ALU Result:  0x000000000000000f (15)
+
+--- Register File (Non-Zero) ---
+x01 = 0x000000000000000a (10)
+x02 = 0x0000000000000014 (20)
+x03 = 0xfffffffffffffffb (-5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+x09 = 0xfffffffffffffff6 (-10)
+x11 = 0x000000000000000f (15)
+x12 = 0x0000000000000007 (7)
+x13 = 0x0000000000000007 (7)
+x14 = 0x000000000000000f (15)
+
+
+========================================
+CYCLE 16 | Time: 311000 ns
+========================================
+PC (next): 0x40 (64)
+INSTRUCTION 15:                                                       or x16, x3, x0          # x16 = -5
+Machine Code: 0x0001e833
+
+--- Control Signals ---
+Branch=0 MemRead=0 MemtoReg=0 MemWrite=0 ALUSrc=0 RegWrite=1 ALUOp=10
+ALU Opcode: 0x6, Zero Flag: 0
+
+--- ALU Information ---
+ALU Input A: 0xfffffffffffffffb (-5)
+ALU Input B: 0x0000000000000000 (0)
+ALU Result:  0xfffffffffffffffb (-5)
+
+--- Register File (Non-Zero) ---
+x01 = 0x000000000000000a (10)
+x02 = 0x0000000000000014 (20)
+x03 = 0xfffffffffffffffb (-5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+x09 = 0xfffffffffffffff6 (-10)
+x11 = 0x000000000000000f (15)
+x12 = 0x0000000000000007 (7)
+x13 = 0x0000000000000007 (7)
+x14 = 0x000000000000000f (15)
+x15 = 0x000000000000000f (15)
+
+
+========================================
+CYCLE 17 | Time: 331000 ns
+========================================
+PC (next): 0x44 (68)
+INSTRUCTION 16:                                                        or x17, x4, x4          # x17 = 0
+Machine Code: 0x004268b3
+
+--- Control Signals ---
+Branch=0 MemRead=0 MemtoReg=0 MemWrite=0 ALUSrc=0 RegWrite=1 ALUOp=10
+ALU Opcode: 0x6, Zero Flag: 1
+
+--- ALU Information ---
+ALU Input A: 0x0000000000000000 (0)
+ALU Input B: 0x0000000000000000 (0)
+ALU Result:  0x0000000000000000 (0)
+
+--- Register File (Non-Zero) ---
+x01 = 0x000000000000000a (10)
+x02 = 0x0000000000000014 (20)
+x03 = 0xfffffffffffffffb (-5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+x09 = 0xfffffffffffffff6 (-10)
+x11 = 0x000000000000000f (15)
+x12 = 0x0000000000000007 (7)
+x13 = 0x0000000000000007 (7)
+x14 = 0x000000000000000f (15)
+x15 = 0x000000000000000f (15)
+x16 = 0xfffffffffffffffb (-5)
+
+
+========================================
+CYCLE 18 | Time: 351000 ns
+========================================
+PC (next): 0x48 (72)
+INSTRUCTION 17:                                       addi x18, x0, 100       # x18 = 100 (base address)
+Machine Code: 0x06400913
+
+--- Control Signals ---
+Branch=0 MemRead=0 MemtoReg=0 MemWrite=0 ALUSrc=1 RegWrite=1 ALUOp=00
+ALU Opcode: 0x0, Zero Flag: 0
+
+--- ALU Information ---
+ALU Input A: 0x0000000000000000 (0)
+ALU Input B: 0x0000000000000064 (100)
+ALU Result:  0x0000000000000064 (100)
+
+--- Register File (Non-Zero) ---
+x01 = 0x000000000000000a (10)
+x02 = 0x0000000000000014 (20)
+x03 = 0xfffffffffffffffb (-5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+x09 = 0xfffffffffffffff6 (-10)
+x11 = 0x000000000000000f (15)
+x12 = 0x0000000000000007 (7)
+x13 = 0x0000000000000007 (7)
+x14 = 0x000000000000000f (15)
+x15 = 0x000000000000000f (15)
+x16 = 0xfffffffffffffffb (-5)
+
+
+========================================
+CYCLE 19 | Time: 371000 ns
+========================================
+PC (next): 0x4c (76)
+INSTRUCTION 18:                                           sd x1, 0(x18)           # Store 10 at mem[100]
+Machine Code: 0x00193023
+
+--- Control Signals ---
+Branch=0 MemRead=0 MemtoReg=0 MemWrite=1 ALUSrc=1 RegWrite=0 ALUOp=00
+ALU Opcode: 0x0, Zero Flag: 0
+
+--- ALU Information ---
+ALU Input A: 0x0000000000000064 (100)
+ALU Input B: 0x0000000000000000 (0)
+ALU Result:  0x0000000000000064 (100)
+
+--- Memory Write ---
+Address: 0x0000000000000064, Data: 0x000000000000000a
+
+--- Register File (Non-Zero) ---
+x01 = 0x000000000000000a (10)
+x02 = 0x0000000000000014 (20)
+x03 = 0xfffffffffffffffb (-5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+x09 = 0xfffffffffffffff6 (-10)
+x11 = 0x000000000000000f (15)
+x12 = 0x0000000000000007 (7)
+x13 = 0x0000000000000007 (7)
+x14 = 0x000000000000000f (15)
+x15 = 0x000000000000000f (15)
+x16 = 0xfffffffffffffffb (-5)
+x18 = 0x0000000000000064 (100)
+
+
+========================================
+CYCLE 20 | Time: 391000 ns
+========================================
+PC (next): 0x50 (80)
+INSTRUCTION 19:                                           sd x2, 8(x18)           # Store 20 at mem[108]
+Machine Code: 0x00293423
+
+--- Control Signals ---
+Branch=0 MemRead=0 MemtoReg=0 MemWrite=1 ALUSrc=1 RegWrite=0 ALUOp=00
+ALU Opcode: 0x0, Zero Flag: 0
+
+--- ALU Information ---
+ALU Input A: 0x0000000000000064 (100)
+ALU Input B: 0x0000000000000008 (8)
+ALU Result:  0x000000000000006c (108)
+
+--- Memory Write ---
+Address: 0x000000000000006c, Data: 0x0000000000000014
+
+--- Register File (Non-Zero) ---
+x01 = 0x000000000000000a (10)
+x02 = 0x0000000000000014 (20)
+x03 = 0xfffffffffffffffb (-5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+x09 = 0xfffffffffffffff6 (-10)
+x11 = 0x000000000000000f (15)
+x12 = 0x0000000000000007 (7)
+x13 = 0x0000000000000007 (7)
+x14 = 0x000000000000000f (15)
+x15 = 0x000000000000000f (15)
+x16 = 0xfffffffffffffffb (-5)
+x18 = 0x0000000000000064 (100)
+
+
+========================================
+CYCLE 21 | Time: 411000 ns
+========================================
+PC (next): 0x54 (84)
+INSTRUCTION 20:                                           sd x5, 16(x18)          # Store 30 at mem[116]
+Machine Code: 0x00593823
+
+--- Control Signals ---
+Branch=0 MemRead=0 MemtoReg=0 MemWrite=1 ALUSrc=1 RegWrite=0 ALUOp=00
+ALU Opcode: 0x0, Zero Flag: 0
+
+--- ALU Information ---
+ALU Input A: 0x0000000000000064 (100)
+ALU Input B: 0x0000000000000010 (16)
+ALU Result:  0x0000000000000074 (116)
+
+--- Memory Write ---
+Address: 0x0000000000000074, Data: 0x000000000000001e
+
+--- Register File (Non-Zero) ---
+x01 = 0x000000000000000a (10)
+x02 = 0x0000000000000014 (20)
+x03 = 0xfffffffffffffffb (-5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+x09 = 0xfffffffffffffff6 (-10)
+x11 = 0x000000000000000f (15)
+x12 = 0x0000000000000007 (7)
+x13 = 0x0000000000000007 (7)
+x14 = 0x000000000000000f (15)
+x15 = 0x000000000000000f (15)
+x16 = 0xfffffffffffffffb (-5)
+x18 = 0x0000000000000064 (100)
+
+
+========================================
+CYCLE 22 | Time: 431000 ns
+========================================
+PC (next): 0x58 (88)
+INSTRUCTION 21:                                           sd x3, 24(x18)          # Store -5 at mem[124]
+Machine Code: 0x00393c23
+
+--- Control Signals ---
+Branch=0 MemRead=0 MemtoReg=0 MemWrite=1 ALUSrc=1 RegWrite=0 ALUOp=00
+ALU Opcode: 0x0, Zero Flag: 0
+
+--- ALU Information ---
+ALU Input A: 0x0000000000000064 (100)
+ALU Input B: 0x0000000000000018 (24)
+ALU Result:  0x000000000000007c (124)
+
+--- Memory Write ---
+Address: 0x000000000000007c, Data: 0xfffffffffffffffb
+
+--- Register File (Non-Zero) ---
+x01 = 0x000000000000000a (10)
+x02 = 0x0000000000000014 (20)
+x03 = 0xfffffffffffffffb (-5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+x09 = 0xfffffffffffffff6 (-10)
+x11 = 0x000000000000000f (15)
+x12 = 0x0000000000000007 (7)
+x13 = 0x0000000000000007 (7)
+x14 = 0x000000000000000f (15)
+x15 = 0x000000000000000f (15)
+x16 = 0xfffffffffffffffb (-5)
+x18 = 0x0000000000000064 (100)
+
+
+========================================
+CYCLE 23 | Time: 451000 ns
+========================================
+PC (next): 0x5c (92)
+INSTRUCTION 22:                                                       ld x19, 0(x18)          # x19 = 10
+Machine Code: 0x00093983
+
+--- Control Signals ---
+Branch=0 MemRead=1 MemtoReg=1 MemWrite=0 ALUSrc=1 RegWrite=1 ALUOp=00
+ALU Opcode: 0x0, Zero Flag: 0
+
+--- ALU Information ---
+ALU Input A: 0x0000000000000064 (100)
+ALU Input B: 0x0000000000000000 (0)
+ALU Result:  0x0000000000000064 (100)
+
+--- Memory Read ---
+Address: 0x0000000000000064, Data: 0xxxxxxxxxxxxxxxxx
+
+--- Register File (Non-Zero) ---
+x01 = 0x000000000000000a (10)
+x02 = 0x0000000000000014 (20)
+x03 = 0xfffffffffffffffb (-5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+x09 = 0xfffffffffffffff6 (-10)
+x11 = 0x000000000000000f (15)
+x12 = 0x0000000000000007 (7)
+x13 = 0x0000000000000007 (7)
+x14 = 0x000000000000000f (15)
+x15 = 0x000000000000000f (15)
+x16 = 0xfffffffffffffffb (-5)
+x18 = 0x0000000000000064 (100)
+
+
+========================================
+CYCLE 24 | Time: 471000 ns
+========================================
+PC (next): 0x60 (96)
+INSTRUCTION 23:                                                       ld x20, 8(x18)          # x20 = 20
+Machine Code: 0x0000893a
+
+--- Control Signals ---
+Branch=0 MemRead=0 MemtoReg=0 MemWrite=0 ALUSrc=0 RegWrite=0 ALUOp=00
+ALU Opcode: 0x0, Zero Flag: 0
+
+--- ALU Information ---
+ALU Input A: 0x000000000000000a (10)
+ALU Input B: 0x0000000000000000 (0)
+ALU Result:  0x000000000000000a (10)
+
+--- Register File (Non-Zero) ---
+x01 = 0x000000000000000a (10)
+x02 = 0x0000000000000014 (20)
+x03 = 0xfffffffffffffffb (-5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+x09 = 0xfffffffffffffff6 (-10)
+x11 = 0x000000000000000f (15)
+x12 = 0x0000000000000007 (7)
+x13 = 0x0000000000000007 (7)
+x14 = 0x000000000000000f (15)
+x15 = 0x000000000000000f (15)
+x16 = 0xfffffffffffffffb (-5)
+x18 = 0x0000000000000064 (100)
+
+
+========================================
+CYCLE 25 | Time: 491000 ns
+========================================
+PC (next): 0x64 (100)
+INSTRUCTION 24:                                                       ld x21, 16(x18)         # x21 = 30
+Machine Code: 0x00030109
+
+--- Control Signals ---
+Branch=0 MemRead=0 MemtoReg=0 MemWrite=0 ALUSrc=0 RegWrite=0 ALUOp=00
+ALU Opcode: 0x0, Zero Flag: 0
+
+--- ALU Information ---
+ALU Input A: 0x0000000000000005 (5)
+ALU Input B: 0x0000000000000000 (0)
+ALU Result:  0x0000000000000005 (5)
+
+--- Register File (Non-Zero) ---
+x01 = 0x000000000000000a (10)
+x02 = 0x0000000000000014 (20)
+x03 = 0xfffffffffffffffb (-5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+x09 = 0xfffffffffffffff6 (-10)
+x11 = 0x000000000000000f (15)
+x12 = 0x0000000000000007 (7)
+x13 = 0x0000000000000007 (7)
+x14 = 0x000000000000000f (15)
+x15 = 0x000000000000000f (15)
+x16 = 0xfffffffffffffffb (-5)
+x18 = 0x0000000000000064 (100)
+
+
+========================================
+CYCLE 26 | Time: 511000 ns
+========================================
+PC (next): 0x68 (104)
+INSTRUCTION 25:                                                       ld x22, 24(x18)         # x22 = -5
+Machine Code: 0x3a830189
+
+--- Control Signals ---
+Branch=0 MemRead=0 MemtoReg=0 MemWrite=0 ALUSrc=0 RegWrite=0 ALUOp=00
+ALU Opcode: 0x0, Zero Flag: 0
+
+--- ALU Information ---
+ALU Input A: 0x0000000000000005 (5)
+ALU Input B: 0x000000000000000a (10)
+ALU Result:  0x000000000000000f (15)
+
+--- Register File (Non-Zero) ---
+x01 = 0x000000000000000a (10)
+x02 = 0x0000000000000014 (20)
+x03 = 0xfffffffffffffffb (-5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+x09 = 0xfffffffffffffff6 (-10)
+x11 = 0x000000000000000f (15)
+x12 = 0x0000000000000007 (7)
+x13 = 0x0000000000000007 (7)
+x14 = 0x000000000000000f (15)
+x15 = 0x000000000000000f (15)
+x16 = 0xfffffffffffffffb (-5)
+x18 = 0x0000000000000064 (100)
+
+
+========================================
+CYCLE 27 | Time: 531000 ns
+========================================
+PC (next): 0x6c (108)
+INSTRUCTION 26:                             beq x1, x19, 8          # BRANCH TAKEN (skip 2 instructions)
+Machine Code: 0x003b0301
+
+--- Control Signals ---
+Branch=0 MemRead=0 MemtoReg=0 MemWrite=0 ALUSrc=0 RegWrite=0 ALUOp=00
+ALU Opcode: 0x0, Zero Flag: 0
+
+--- ALU Information ---
+ALU Input A: 0x0000000000000000 (0)
+ALU Input B: 0xfffffffffffffffb (-5)
+ALU Result:  0xfffffffffffffffb (-5)
+
+--- Register File (Non-Zero) ---
+x01 = 0x000000000000000a (10)
+x02 = 0x0000000000000014 (20)
+x03 = 0xfffffffffffffffb (-5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+x09 = 0xfffffffffffffff6 (-10)
+x11 = 0x000000000000000f (15)
+x12 = 0x0000000000000007 (7)
+x13 = 0x0000000000000007 (7)
+x14 = 0x000000000000000f (15)
+x15 = 0x000000000000000f (15)
+x16 = 0xfffffffffffffffb (-5)
+x18 = 0x0000000000000064 (100)
+
+
+========================================
+CYCLE 28 | Time: 551000 ns
+========================================
+PC (next): 0x70 (112)
+INSTRUCTION 27:                                                        add x23, x0, x0         # SKIPPED
+Machine Code: 0x00308463
+
+--- Control Signals ---
+Branch=1 MemRead=0 MemtoReg=0 MemWrite=0 ALUSrc=0 RegWrite=0 ALUOp=01
+ALU Opcode: 0x8, Zero Flag: 0
+
+--- ALU Information ---
+ALU Input A: 0x000000000000000a (10)
+ALU Input B: 0xfffffffffffffffb (-5)
+ALU Result:  0x000000000000000f (15)
+
+--- Register File (Non-Zero) ---
+x01 = 0x000000000000000a (10)
+x02 = 0x0000000000000014 (20)
+x03 = 0xfffffffffffffffb (-5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+x09 = 0xfffffffffffffff6 (-10)
+x11 = 0x000000000000000f (15)
+x12 = 0x0000000000000007 (7)
+x13 = 0x0000000000000007 (7)
+x14 = 0x000000000000000f (15)
+x15 = 0x000000000000000f (15)
+x16 = 0xfffffffffffffffb (-5)
+x18 = 0x0000000000000064 (100)
+
+
+========================================
+CYCLE 29 | Time: 571000 ns
+========================================
+PC (next): 0x74 (116)
+INSTRUCTION 28:                                                        add x24, x0, x0         # SKIPPED
+Machine Code: 0x00000bb3
+
+--- Control Signals ---
+Branch=0 MemRead=0 MemtoReg=0 MemWrite=0 ALUSrc=0 RegWrite=1 ALUOp=10
+ALU Opcode: 0x0, Zero Flag: 1
+
+--- ALU Information ---
+ALU Input A: 0x0000000000000000 (0)
+ALU Input B: 0x0000000000000000 (0)
+ALU Result:  0x0000000000000000 (0)
+
+--- Register File (Non-Zero) ---
+x01 = 0x000000000000000a (10)
+x02 = 0x0000000000000014 (20)
+x03 = 0xfffffffffffffffb (-5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+x09 = 0xfffffffffffffff6 (-10)
+x11 = 0x000000000000000f (15)
+x12 = 0x0000000000000007 (7)
+x13 = 0x0000000000000007 (7)
+x14 = 0x000000000000000f (15)
+x15 = 0x000000000000000f (15)
+x16 = 0xfffffffffffffffb (-5)
+x18 = 0x0000000000000064 (100)
+
+
+========================================
+CYCLE 30 | Time: 591000 ns
+========================================
+PC (next): 0x78 (120)
+INSTRUCTION 29:                                               beq x1, x2, 4           # BRANCH NOT TAKEN
+Machine Code: 0x0100000c
+
+--- Control Signals ---
+Branch=0 MemRead=0 MemtoReg=0 MemWrite=0 ALUSrc=0 RegWrite=0 ALUOp=00
+ALU Opcode: 0x0, Zero Flag: 0
+
+--- ALU Information ---
+ALU Input A: 0x0000000000000000 (0)
+ALU Input B: 0xfffffffffffffffb (-5)
+ALU Result:  0xfffffffffffffffb (-5)
+
+--- Register File (Non-Zero) ---
+x01 = 0x000000000000000a (10)
+x02 = 0x0000000000000014 (20)
+x03 = 0xfffffffffffffffb (-5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+x09 = 0xfffffffffffffff6 (-10)
+x11 = 0x000000000000000f (15)
+x12 = 0x0000000000000007 (7)
+x13 = 0x0000000000000007 (7)
+x14 = 0x000000000000000f (15)
+x15 = 0x000000000000000f (15)
+x16 = 0xfffffffffffffffb (-5)
+x18 = 0x0000000000000064 (100)
+
+
+========================================
+CYCLE 31 | Time: 611000 ns
+========================================
+PC (next): 0x7c (124)
+INSTRUCTION 30:                                                       add x25, x1, x2         # x25 = 30
+Machine Code: 0x00330020
+
+--- Control Signals ---
+Branch=0 MemRead=0 MemtoReg=0 MemWrite=0 ALUSrc=0 RegWrite=0 ALUOp=00
+ALU Opcode: 0x0, Zero Flag: 1
+
+--- ALU Information ---
+ALU Input A: 0x0000000000000005 (5)
+ALU Input B: 0xfffffffffffffffb (-5)
+ALU Result:  0x0000000000000000 (0)
+
+--- Register File (Non-Zero) ---
+x01 = 0x000000000000000a (10)
+x02 = 0x0000000000000014 (20)
+x03 = 0xfffffffffffffffb (-5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+x09 = 0xfffffffffffffff6 (-10)
+x11 = 0x000000000000000f (15)
+x12 = 0x0000000000000007 (7)
+x13 = 0x0000000000000007 (7)
+x14 = 0x000000000000000f (15)
+x15 = 0x000000000000000f (15)
+x16 = 0xfffffffffffffffb (-5)
+x18 = 0x0000000000000064 (100)
+
+
+========================================
+CYCLE 32 | Time: 631000 ns
+========================================
+PC (next): 0x80 (128)
+INSTRUCTION 31:                                                       addi x26, x25, 5        # x26 = 35
+Machine Code: 0x82630020
+
+--- Control Signals ---
+Branch=0 MemRead=0 MemtoReg=0 MemWrite=0 ALUSrc=0 RegWrite=0 ALUOp=00
+ALU Opcode: 0x0, Zero Flag: 0
+
+--- ALU Information ---
+ALU Input A: 0x0000000000000005 (5)
+ALU Input B: 0x0000000000000005 (5)
+ALU Result:  0x000000000000000a (10)
+
+--- Register File (Non-Zero) ---
+x01 = 0x000000000000000a (10)
+x02 = 0x0000000000000014 (20)
+x03 = 0xfffffffffffffffb (-5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+x09 = 0xfffffffffffffff6 (-10)
+x11 = 0x000000000000000f (15)
+x12 = 0x0000000000000007 (7)
+x13 = 0x0000000000000007 (7)
+x14 = 0x000000000000000f (15)
+x15 = 0x000000000000000f (15)
+x16 = 0xfffffffffffffffb (-5)
+x18 = 0x0000000000000064 (100)
+
+
+========================================
+CYCLE 33 | Time: 651000 ns
+========================================
+PC (next): 0x84 (132)
+INSTRUCTION 32:                                                        sub x27, x26, x25       # x27 = 5
+Machine Code: 0x018cb300
+
+--- Control Signals ---
+Branch=0 MemRead=0 MemtoReg=0 MemWrite=0 ALUSrc=0 RegWrite=0 ALUOp=00
+ALU Opcode: 0x0, Zero Flag: 1
+
+--- ALU Information ---
+ALU Input A: 0x0000000000000000 (0)
+ALU Input B: 0x0000000000000000 (0)
+ALU Result:  0x0000000000000000 (0)
+
+--- Register File (Non-Zero) ---
+x01 = 0x000000000000000a (10)
+x02 = 0x0000000000000014 (20)
+x03 = 0xfffffffffffffffb (-5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+x09 = 0xfffffffffffffff6 (-10)
+x11 = 0x000000000000000f (15)
+x12 = 0x0000000000000007 (7)
+x13 = 0x0000000000000007 (7)
+x14 = 0x000000000000000f (15)
+x15 = 0x000000000000000f (15)
+x16 = 0xfffffffffffffffb (-5)
+x18 = 0x0000000000000064 (100)
+
+
+========================================
+CYCLE 34 | Time: 671000 ns
+========================================
+PC (next): 0x88 (136)
+INSTRUCTION 33:                                                        and x28, x26, x27       # x28 = 1
+Machine Code: 0x005c8d13
+
+--- Control Signals ---
+Branch=0 MemRead=0 MemtoReg=0 MemWrite=0 ALUSrc=1 RegWrite=1 ALUOp=00
+ALU Opcode: 0x0, Zero Flag: 0
+
+--- ALU Information ---
+ALU Input A: 0x0000000000000000 (0)
+ALU Input B: 0x0000000000000005 (5)
+ALU Result:  0x0000000000000005 (5)
+
+--- Register File (Non-Zero) ---
+x01 = 0x000000000000000a (10)
+x02 = 0x0000000000000014 (20)
+x03 = 0xfffffffffffffffb (-5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+x09 = 0xfffffffffffffff6 (-10)
+x11 = 0x000000000000000f (15)
+x12 = 0x0000000000000007 (7)
+x13 = 0x0000000000000007 (7)
+x14 = 0x000000000000000f (15)
+x15 = 0x000000000000000f (15)
+x16 = 0xfffffffffffffffb (-5)
+x18 = 0x0000000000000064 (100)
+
+
+========================================
+CYCLE 35 | Time: 691000 ns
+========================================
+PC (next): 0x8c (140)
+INSTRUCTION 34:                                                       or x29, x26, x27        # x29 = 39
+Machine Code: 0x419d0db3
+
+--- Control Signals ---
+Branch=0 MemRead=0 MemtoReg=0 MemWrite=0 ALUSrc=0 RegWrite=1 ALUOp=10
+ALU Opcode: 0x8, Zero Flag: 0
+
+--- ALU Information ---
+ALU Input A: 0x0000000000000005 (5)
+ALU Input B: 0x0000000000000000 (0)
+ALU Result:  0x0000000000000005 (5)
+
+--- Register File (Non-Zero) ---
+x01 = 0x000000000000000a (10)
+x02 = 0x0000000000000014 (20)
+x03 = 0xfffffffffffffffb (-5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+x09 = 0xfffffffffffffff6 (-10)
+x11 = 0x000000000000000f (15)
+x12 = 0x0000000000000007 (7)
+x13 = 0x0000000000000007 (7)
+x14 = 0x000000000000000f (15)
+x15 = 0x000000000000000f (15)
+x16 = 0xfffffffffffffffb (-5)
+x18 = 0x0000000000000064 (100)
+x26 = 0x0000000000000005 (5)
+
+
+========================================
+CYCLE 36 | Time: 711000 ns
+========================================
+PC (next): 0x90 (144)
+INSTRUCTION 35:                                             add x30, x0, x26        # x30 = 35 (x0 test)
+Machine Code: 0x01bd7e33
+
+--- Control Signals ---
+Branch=0 MemRead=0 MemtoReg=0 MemWrite=0 ALUSrc=0 RegWrite=1 ALUOp=10
+ALU Opcode: 0x7, Zero Flag: 0
+
+--- ALU Information ---
+ALU Input A: 0x0000000000000005 (5)
+ALU Input B: 0x0000000000000005 (5)
+ALU Result:  0x0000000000000005 (5)
+
+--- Register File (Non-Zero) ---
+x01 = 0x000000000000000a (10)
+x02 = 0x0000000000000014 (20)
+x03 = 0xfffffffffffffffb (-5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+x09 = 0xfffffffffffffff6 (-10)
+x11 = 0x000000000000000f (15)
+x12 = 0x0000000000000007 (7)
+x13 = 0x0000000000000007 (7)
+x14 = 0x000000000000000f (15)
+x15 = 0x000000000000000f (15)
+x16 = 0xfffffffffffffffb (-5)
+x18 = 0x0000000000000064 (100)
+x26 = 0x0000000000000005 (5)
+x27 = 0x0000000000000005 (5)
+
+
+========================================
+CYCLE 37 | Time: 731000 ns
+========================================
+PC (next): 0x94 (148)
+INSTRUCTION 36:                                             add x31, x29, x0        # x31 = 39 (x0 test)
+Machine Code: 0x01bd6eb3
+
+--- Control Signals ---
+Branch=0 MemRead=0 MemtoReg=0 MemWrite=0 ALUSrc=0 RegWrite=1 ALUOp=10
+ALU Opcode: 0x6, Zero Flag: 0
+
+--- ALU Information ---
+ALU Input A: 0x0000000000000005 (5)
+ALU Input B: 0x0000000000000005 (5)
+ALU Result:  0x0000000000000005 (5)
+
+--- Register File (Non-Zero) ---
+x01 = 0x000000000000000a (10)
+x02 = 0x0000000000000014 (20)
+x03 = 0xfffffffffffffffb (-5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+x09 = 0xfffffffffffffff6 (-10)
+x11 = 0x000000000000000f (15)
+x12 = 0x0000000000000007 (7)
+x13 = 0x0000000000000007 (7)
+x14 = 0x000000000000000f (15)
+x15 = 0x000000000000000f (15)
+x16 = 0xfffffffffffffffb (-5)
+x18 = 0x0000000000000064 (100)
+x26 = 0x0000000000000005 (5)
+x27 = 0x0000000000000005 (5)
+x28 = 0x0000000000000005 (5)
+
+
+========================================
+CYCLE 38 | Time: 751000 ns
+========================================
+PC (next): 0x98 (152)
+INSTRUCTION 37:                                            addi x1, x0, 200        # x1 = 200 (new base)
+Machine Code: 0x01a00f33
+
+--- Control Signals ---
+Branch=0 MemRead=0 MemtoReg=0 MemWrite=0 ALUSrc=0 RegWrite=1 ALUOp=10
+ALU Opcode: 0x0, Zero Flag: 0
+
+--- ALU Information ---
+ALU Input A: 0x0000000000000000 (0)
+ALU Input B: 0x0000000000000005 (5)
+ALU Result:  0x0000000000000005 (5)
+
+--- Register File (Non-Zero) ---
+x01 = 0x000000000000000a (10)
+x02 = 0x0000000000000014 (20)
+x03 = 0xfffffffffffffffb (-5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+x09 = 0xfffffffffffffff6 (-10)
+x11 = 0x000000000000000f (15)
+x12 = 0x0000000000000007 (7)
+x13 = 0x0000000000000007 (7)
+x14 = 0x000000000000000f (15)
+x15 = 0x000000000000000f (15)
+x16 = 0xfffffffffffffffb (-5)
+x18 = 0x0000000000000064 (100)
+x26 = 0x0000000000000005 (5)
+x27 = 0x0000000000000005 (5)
+x28 = 0x0000000000000005 (5)
+x29 = 0x0000000000000005 (5)
+
+
+========================================
+CYCLE 39 | Time: 771000 ns
+========================================
+PC (next): 0x9c (156)
+INSTRUCTION 38:                                           sd x30, 0(x1)           # Store 35 at mem[200]
+Machine Code: 0x000e8fb3
+
+--- Control Signals ---
+Branch=0 MemRead=0 MemtoReg=0 MemWrite=0 ALUSrc=0 RegWrite=1 ALUOp=10
+ALU Opcode: 0x0, Zero Flag: 0
+
+--- ALU Information ---
+ALU Input A: 0x0000000000000005 (5)
+ALU Input B: 0x0000000000000000 (0)
+ALU Result:  0x0000000000000005 (5)
+
+--- Register File (Non-Zero) ---
+x01 = 0x000000000000000a (10)
+x02 = 0x0000000000000014 (20)
+x03 = 0xfffffffffffffffb (-5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+x09 = 0xfffffffffffffff6 (-10)
+x11 = 0x000000000000000f (15)
+x12 = 0x0000000000000007 (7)
+x13 = 0x0000000000000007 (7)
+x14 = 0x000000000000000f (15)
+x15 = 0x000000000000000f (15)
+x16 = 0xfffffffffffffffb (-5)
+x18 = 0x0000000000000064 (100)
+x26 = 0x0000000000000005 (5)
+x27 = 0x0000000000000005 (5)
+x28 = 0x0000000000000005 (5)
+x29 = 0x0000000000000005 (5)
+x30 = 0x0000000000000005 (5)
+
+
+========================================
+CYCLE 40 | Time: 791000 ns
+========================================
+PC (next): 0xa0 (160)
+INSTRUCTION 39:                                           sd x31, 8(x1)           # Store 39 at mem[208]
+Machine Code: 0x0c800093
+
+--- Control Signals ---
+Branch=0 MemRead=0 MemtoReg=0 MemWrite=0 ALUSrc=1 RegWrite=1 ALUOp=00
+ALU Opcode: 0x0, Zero Flag: 0
+
+--- ALU Information ---
+ALU Input A: 0x0000000000000000 (0)
+ALU Input B: 0x00000000000000c8 (200)
+ALU Result:  0x00000000000000c8 (200)
+
+--- Register File (Non-Zero) ---
+x01 = 0x000000000000000a (10)
+x02 = 0x0000000000000014 (20)
+x03 = 0xfffffffffffffffb (-5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+x09 = 0xfffffffffffffff6 (-10)
+x11 = 0x000000000000000f (15)
+x12 = 0x0000000000000007 (7)
+x13 = 0x0000000000000007 (7)
+x14 = 0x000000000000000f (15)
+x15 = 0x000000000000000f (15)
+x16 = 0xfffffffffffffffb (-5)
+x18 = 0x0000000000000064 (100)
+x26 = 0x0000000000000005 (5)
+x27 = 0x0000000000000005 (5)
+x28 = 0x0000000000000005 (5)
+x29 = 0x0000000000000005 (5)
+x30 = 0x0000000000000005 (5)
+x31 = 0x0000000000000005 (5)
+
+
+========================================
+CYCLE 41 | Time: 811000 ns
+========================================
+PC (next): 0xa4 (164)
+INSTRUCTION 40:                                                        ld x2, 0(x1)            # x2 = 35
+Machine Code: 0x01e0b023
+
+--- Control Signals ---
+Branch=0 MemRead=0 MemtoReg=0 MemWrite=1 ALUSrc=1 RegWrite=0 ALUOp=00
+ALU Opcode: 0x0, Zero Flag: 0
+
+--- ALU Information ---
+ALU Input A: 0x00000000000000c8 (200)
+ALU Input B: 0x0000000000000000 (0)
+ALU Result:  0x00000000000000c8 (200)
+
+--- Memory Write ---
+Address: 0x00000000000000c8, Data: 0x0000000000000005
+
+--- Register File (Non-Zero) ---
+x01 = 0x00000000000000c8 (200)
+x02 = 0x0000000000000014 (20)
+x03 = 0xfffffffffffffffb (-5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+x09 = 0xfffffffffffffff6 (-10)
+x11 = 0x000000000000000f (15)
+x12 = 0x0000000000000007 (7)
+x13 = 0x0000000000000007 (7)
+x14 = 0x000000000000000f (15)
+x15 = 0x000000000000000f (15)
+x16 = 0xfffffffffffffffb (-5)
+x18 = 0x0000000000000064 (100)
+x26 = 0x0000000000000005 (5)
+x27 = 0x0000000000000005 (5)
+x28 = 0x0000000000000005 (5)
+x29 = 0x0000000000000005 (5)
+x30 = 0x0000000000000005 (5)
+x31 = 0x0000000000000005 (5)
+
+
+========================================
+CYCLE 42 | Time: 831000 ns
+========================================
+PC (next): 0xa8 (168)
+INSTRUCTION 41:                                                        ld x3, 8(x1)            # x3 = 39
+Machine Code: 0x01f0b423
+
+--- Control Signals ---
+Branch=0 MemRead=0 MemtoReg=0 MemWrite=1 ALUSrc=1 RegWrite=0 ALUOp=00
+ALU Opcode: 0x0, Zero Flag: 0
+
+--- ALU Information ---
+ALU Input A: 0x00000000000000c8 (200)
+ALU Input B: 0x0000000000000008 (8)
+ALU Result:  0x00000000000000d0 (208)
+
+--- Memory Write ---
+Address: 0x00000000000000d0, Data: 0x0000000000000005
+
+--- Register File (Non-Zero) ---
+x01 = 0x00000000000000c8 (200)
+x02 = 0x0000000000000014 (20)
+x03 = 0xfffffffffffffffb (-5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+x09 = 0xfffffffffffffff6 (-10)
+x11 = 0x000000000000000f (15)
+x12 = 0x0000000000000007 (7)
+x13 = 0x0000000000000007 (7)
+x14 = 0x000000000000000f (15)
+x15 = 0x000000000000000f (15)
+x16 = 0xfffffffffffffffb (-5)
+x18 = 0x0000000000000064 (100)
+x26 = 0x0000000000000005 (5)
+x27 = 0x0000000000000005 (5)
+x28 = 0x0000000000000005 (5)
+x29 = 0x0000000000000005 (5)
+x30 = 0x0000000000000005 (5)
+x31 = 0x0000000000000005 (5)
+
+
+========================================
+CYCLE 43 | Time: 851000 ns
+========================================
+PC (next): 0xac (172)
+INSTRUCTION 42:                                                  beq x0, x0, 0           # INFINITE LOOP
+Machine Code: 0x0000b103
+
+--- Control Signals ---
+Branch=0 MemRead=1 MemtoReg=1 MemWrite=0 ALUSrc=1 RegWrite=1 ALUOp=00
+ALU Opcode: 0x0, Zero Flag: 0
+
+--- ALU Information ---
+ALU Input A: 0x00000000000000c8 (200)
+ALU Input B: 0x0000000000000000 (0)
+ALU Result:  0x00000000000000c8 (200)
+
+--- Memory Read ---
+Address: 0x00000000000000c8, Data: 0x000000000000000a
+
+--- Register File (Non-Zero) ---
+x01 = 0x00000000000000c8 (200)
+x02 = 0x0000000000000014 (20)
+x03 = 0xfffffffffffffffb (-5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+x09 = 0xfffffffffffffff6 (-10)
+x11 = 0x000000000000000f (15)
+x12 = 0x0000000000000007 (7)
+x13 = 0x0000000000000007 (7)
+x14 = 0x000000000000000f (15)
+x15 = 0x000000000000000f (15)
+x16 = 0xfffffffffffffffb (-5)
+x18 = 0x0000000000000064 (100)
+x26 = 0x0000000000000005 (5)
+x27 = 0x0000000000000005 (5)
+x28 = 0x0000000000000005 (5)
+x29 = 0x0000000000000005 (5)
+x30 = 0x0000000000000005 (5)
+x31 = 0x0000000000000005 (5)
+
+
+========================================
+CYCLE 44 | Time: 871000 ns
+========================================
+PC (next): 0xb0 (176)
+INSTRUCTION 43:                                                                                  INVALID
+Machine Code: 0x0080b183
+
+--- Control Signals ---
+Branch=0 MemRead=1 MemtoReg=1 MemWrite=0 ALUSrc=1 RegWrite=1 ALUOp=00
+ALU Opcode: 0x0, Zero Flag: 0
+
+--- ALU Information ---
+ALU Input A: 0x00000000000000c8 (200)
+ALU Input B: 0x0000000000000008 (8)
+ALU Result:  0x00000000000000d0 (208)
+
+--- Memory Read ---
+Address: 0x00000000000000d0, Data: 0x0000000000000005
+
+--- Register File (Non-Zero) ---
+x01 = 0x00000000000000c8 (200)
+x02 = 0x000000000000000a (10)
+x03 = 0xfffffffffffffffb (-5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+x09 = 0xfffffffffffffff6 (-10)
+x11 = 0x000000000000000f (15)
+x12 = 0x0000000000000007 (7)
+x13 = 0x0000000000000007 (7)
+x14 = 0x000000000000000f (15)
+x15 = 0x000000000000000f (15)
+x16 = 0xfffffffffffffffb (-5)
+x18 = 0x0000000000000064 (100)
+x26 = 0x0000000000000005 (5)
+x27 = 0x0000000000000005 (5)
+x28 = 0x0000000000000005 (5)
+x29 = 0x0000000000000005 (5)
+x30 = 0x0000000000000005 (5)
+x31 = 0x0000000000000005 (5)
+
+
+========================================
+CYCLE 45 | Time: 891000 ns
+========================================
+PC (next): 0xb4 (180)
+INSTRUCTION: [Program Counter beyond instruction range]
+Machine Code: 0x00000063
+
+--- Control Signals ---
+Branch=1 MemRead=0 MemtoReg=0 MemWrite=0 ALUSrc=0 RegWrite=0 ALUOp=01
+ALU Opcode: 0x8, Zero Flag: 1
+
+--- ALU Information ---
+ALU Input A: 0x0000000000000000 (0)
+ALU Input B: 0x0000000000000000 (0)
+ALU Result:  0x0000000000000000 (0)
+
+--- Register File (Non-Zero) ---
+x01 = 0x00000000000000c8 (200)
+x02 = 0x000000000000000a (10)
+x03 = 0x0000000000000005 (5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+x09 = 0xfffffffffffffff6 (-10)
+x11 = 0x000000000000000f (15)
+x12 = 0x0000000000000007 (7)
+x13 = 0x0000000000000007 (7)
+x14 = 0x000000000000000f (15)
+x15 = 0x000000000000000f (15)
+x16 = 0xfffffffffffffffb (-5)
+x18 = 0x0000000000000064 (100)
+x26 = 0x0000000000000005 (5)
+x27 = 0x0000000000000005 (5)
+x28 = 0x0000000000000005 (5)
+x29 = 0x0000000000000005 (5)
+x30 = 0x0000000000000005 (5)
+x31 = 0x0000000000000005 (5)
+
+
+========================================
+CYCLE 46 | Time: 911000 ns
+========================================
+PC (next): 0xb4 (180)
+INSTRUCTION: [Program Counter beyond instruction range]
+Machine Code: 0xxxxxxxxx
+
+--- Control Signals ---
+Branch=x MemRead=x MemtoReg=x MemWrite=x ALUSrc=x RegWrite=x ALUOp=xx
+ALU Opcode: 0x0, Zero Flag: x
+
+--- ALU Information ---
+ALU Input A: 0xxxxxxxxxxxxxxxxx (x)
+ALU Input B: 0xxxxxxxxxxxxxxxxx (x)
+ALU Result:  0xxxxxxxxxxxxxxxxx (x)
+
+--- Register File (Non-Zero) ---
+x01 = 0x00000000000000c8 (200)
+x02 = 0x000000000000000a (10)
+x03 = 0x0000000000000005 (5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+x09 = 0xfffffffffffffff6 (-10)
+x11 = 0x000000000000000f (15)
+x12 = 0x0000000000000007 (7)
+x13 = 0x0000000000000007 (7)
+x14 = 0x000000000000000f (15)
+x15 = 0x000000000000000f (15)
+x16 = 0xfffffffffffffffb (-5)
+x18 = 0x0000000000000064 (100)
+x26 = 0x0000000000000005 (5)
+x27 = 0x0000000000000005 (5)
+x28 = 0x0000000000000005 (5)
+x29 = 0x0000000000000005 (5)
+x30 = 0x0000000000000005 (5)
+x31 = 0x0000000000000005 (5)
+
+
+========================================
+CYCLE 47 | Time: 931000 ns
+========================================
+PC (next): 0xXX (X)
+INSTRUCTION: [Program Counter beyond instruction range]
+Machine Code: 0xxxxxxxxx
+
+--- Control Signals ---
+Branch=x MemRead=x MemtoReg=x MemWrite=x ALUSrc=x RegWrite=x ALUOp=xx
+ALU Opcode: 0x0, Zero Flag: x
+
+--- ALU Information ---
+ALU Input A: 0xxxxxxxxxxxxxxxxx (x)
+ALU Input B: 0xxxxxxxxxxxxxxxxx (x)
+ALU Result:  0xxxxxxxxxxxxxxxxx (x)
+
+--- Register File (Non-Zero) ---
+x01 = 0x00000000000000c8 (200)
+x02 = 0x000000000000000a (10)
+x03 = 0x0000000000000005 (5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+x09 = 0xfffffffffffffff6 (-10)
+x11 = 0x000000000000000f (15)
+x12 = 0x0000000000000007 (7)
+x13 = 0x0000000000000007 (7)
+x14 = 0x000000000000000f (15)
+x15 = 0x000000000000000f (15)
+x16 = 0xfffffffffffffffb (-5)
+x18 = 0x0000000000000064 (100)
+x26 = 0x0000000000000005 (5)
+x27 = 0x0000000000000005 (5)
+x28 = 0x0000000000000005 (5)
+x29 = 0x0000000000000005 (5)
+x30 = 0x0000000000000005 (5)
+x31 = 0x0000000000000005 (5)
+
+
+========================================
+CYCLE 48 | Time: 951000 ns
+========================================
+PC (next): 0xxX (X)
+INSTRUCTION: [Program Counter beyond instruction range]
+Machine Code: 0xxxxxxxxx
+
+--- Control Signals ---
+Branch=x MemRead=x MemtoReg=x MemWrite=x ALUSrc=x RegWrite=x ALUOp=xx
+ALU Opcode: 0x0, Zero Flag: x
+
+--- ALU Information ---
+ALU Input A: 0xxxxxxxxxxxxxxxxx (x)
+ALU Input B: 0xxxxxxxxxxxxxxxxx (x)
+ALU Result:  0xxxxxxxxxxxxxxxxx (x)
+
+--- Register File (Non-Zero) ---
+x01 = 0x00000000000000c8 (200)
+x02 = 0x000000000000000a (10)
+x03 = 0x0000000000000005 (5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+x09 = 0xfffffffffffffff6 (-10)
+x11 = 0x000000000000000f (15)
+x12 = 0x0000000000000007 (7)
+x13 = 0x0000000000000007 (7)
+x14 = 0x000000000000000f (15)
+x15 = 0x000000000000000f (15)
+x16 = 0xfffffffffffffffb (-5)
+x18 = 0x0000000000000064 (100)
+x26 = 0x0000000000000005 (5)
+x27 = 0x0000000000000005 (5)
+x28 = 0x0000000000000005 (5)
+x29 = 0x0000000000000005 (5)
+x30 = 0x0000000000000005 (5)
+x31 = 0x0000000000000005 (5)
+
+
+========================================
+CYCLE 49 | Time: 971000 ns
+========================================
+PC (next): 0xXxX (X)
+INSTRUCTION: [Program Counter beyond instruction range]
+Machine Code: 0xxxxxxxxx
+
+--- Control Signals ---
+Branch=x MemRead=x MemtoReg=x MemWrite=x ALUSrc=x RegWrite=x ALUOp=xx
+ALU Opcode: 0x0, Zero Flag: x
+
+--- ALU Information ---
+ALU Input A: 0xxxxxxxxxxxxxxxxx (x)
+ALU Input B: 0xxxxxxxxxxxxxxxxx (x)
+ALU Result:  0xxxxxxxxxxxxxxxxx (x)
+
+--- Register File (Non-Zero) ---
+x01 = 0x00000000000000c8 (200)
+x02 = 0x000000000000000a (10)
+x03 = 0x0000000000000005 (5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+x09 = 0xfffffffffffffff6 (-10)
+x11 = 0x000000000000000f (15)
+x12 = 0x0000000000000007 (7)
+x13 = 0x0000000000000007 (7)
+x14 = 0x000000000000000f (15)
+x15 = 0x000000000000000f (15)
+x16 = 0xfffffffffffffffb (-5)
+x18 = 0x0000000000000064 (100)
+x26 = 0x0000000000000005 (5)
+x27 = 0x0000000000000005 (5)
+x28 = 0x0000000000000005 (5)
+x29 = 0x0000000000000005 (5)
+x30 = 0x0000000000000005 (5)
+x31 = 0x0000000000000005 (5)
+
+
+========================================
+CYCLE 50 | Time: 991000 ns
+========================================
+PC (next): 0xXxX (X)
+INSTRUCTION: [Program Counter beyond instruction range]
+Machine Code: 0xxxxxxxxx
+
+--- Control Signals ---
+Branch=x MemRead=x MemtoReg=x MemWrite=x ALUSrc=x RegWrite=x ALUOp=xx
+ALU Opcode: 0x0, Zero Flag: x
+
+--- ALU Information ---
+ALU Input A: 0xxxxxxxxxxxxxxxxx (x)
+ALU Input B: 0xxxxxxxxxxxxxxxxx (x)
+ALU Result:  0xxxxxxxxxxxxxxxxx (x)
+
+--- Register File (Non-Zero) ---
+x01 = 0x00000000000000c8 (200)
+x02 = 0x000000000000000a (10)
+x03 = 0x0000000000000005 (5)
+x05 = 0x000000000000001e (30)
+x06 = 0x0000000000000005 (5)
+x07 = 0x000000000000000a (10)
+x08 = 0x000000000000000a (10)
+x09 = 0xfffffffffffffff6 (-10)
+x11 = 0x000000000000000f (15)
+x12 = 0x0000000000000007 (7)
+x13 = 0x0000000000000007 (7)
+x14 = 0x000000000000000f (15)
+x15 = 0x000000000000000f (15)
+x16 = 0xfffffffffffffffb (-5)
+x18 = 0x0000000000000064 (100)
+x26 = 0x0000000000000005 (5)
+x27 = 0x0000000000000005 (5)
+x28 = 0x0000000000000005 (5)
+x29 = 0x0000000000000005 (5)
+x30 = 0x0000000000000005 (5)
+x31 = 0x0000000000000005 (5)
+
+
+========================================
+Simulation stopped after 50 cycles
+========================================
+
+processor_tb.v:141: $finish called at 991000 (1ps)

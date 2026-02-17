@@ -14,7 +14,7 @@ module register(
     integer i;
 
     initial begin
-        file_handle = $fopen("registers.txt", "w");
+        file_handle = $fopen("register_file.txt", "w");
         for (i = 0; i < 32; i = i + 1) begin
             reg_file[i] = 64'd0;
         end
@@ -28,14 +28,16 @@ module register(
             reg_file[write_register] <= write_data; 
             reg_file[0] <= 64'd0; // x0 is always 0
             
-            //write all 32 registersinto the file
+            //Clear file and write all 32 registers
+            $fclose(file_handle);
+            file_handle = $fopen("register_file.txt", "w");
+            
             for (i = 0; i < 32; i = i + 1) begin
                 if (i == write_register && i != 0)
-                    $fwrite(file_handle, "x%02d: %016h\n", i, write_data);
+                    $fwrite(file_handle, "%016h\n", write_data);
                 else
-                    $fwrite(file_handle, "x%02d: %016h\n", i, reg_file[i]);
+                    $fwrite(file_handle, "%016h\n", reg_file[i]);
             end
-            $fwrite(file_handle, "\n");
             $fflush(file_handle);
         end 
     end

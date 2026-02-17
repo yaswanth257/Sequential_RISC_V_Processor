@@ -1,15 +1,79 @@
-addi x2, x0, 5          # x2 = 5 
-addi x3, x0, 10         # x3 = 10 
-add x1, x2, x3          # x1 = x2 + x3 = 15
-sub x2, x2, x3          # x2 = x2 - x3 = -5
-and x4, x3, x3          # x4 = x3 & x3 = 10
-and x5, x3, x4          # x5 = x3 & x4 = 10
-or x6, x2, x4           # x6 = x2 | x4 = -5
-or x7, x2, x3           # x7 = x2 | x3 = -5
-sd x1, 0(x5)            # x1 is stored at memory address x5 + 0 (10 + 0 = 10)
-ld x10, 0(x5)           # x10 = memory[x5 + 0] = memory[10] = 15
-sd x6, 3(x5)            # x6 is stored at memory address x5 + 3 (10 + 3 = 13)
-ld x11, 3(x5)           # x11 = memory[x5 + 3] = memory[13] = -5
-beq x4, x5, 4           # if x4 == x5, branch to PC + 4 (*2 = 8 bytes, so skip the next instruction)
-beq x0, x0, 0           # if x0 == x0, branch to PC + 0 (infinite loop)
-add x13, x1, x10        # x13 = x1 + x10 = 30
+# ========================================
+# RISC-V PROCESSOR COMPREHENSIVE TEST
+# ========================================
+# Tests: addi, add, sub, and, or, ld, sd, beq
+
+# --- Test 1: ADDI Instructions ---
+addi x1, x0, 10         # x1 = 10
+addi x2, x0, 20         # x2 = 20
+addi x3, x0, -5         # x3 = -5 (0xFFFFFFFFFFFFFFFB)
+addi x4, x0, 0          # x4 = 0
+
+# --- Test 2: ADD Instructions ---
+add x5, x1, x2          # x5 = 10 + 20 = 30
+add x6, x1, x3          # x6 = 10 + (-5) = 5
+add x7, x0, x1          # x7 = 0 + 10 = 10 (test x0)
+
+# --- Test 3: SUB Instructions ---
+sub x8, x2, x1          # x8 = 20 - 10 = 10
+sub x9, x1, x2          # x9 = 10 - 20 = -10 (0xFFFFFFFFFFFFFFF6)
+sub x10, x5, x5         # x10 = 30 - 30 = 0 (zero result)
+
+# --- Test 4: AND Instructions ---
+addi x11, x0, 15        # x11 = 15 (0b1111)
+addi x12, x0, 7         # x12 = 7  (0b0111)
+and x13, x11, x12       # x13 = 15 & 7 = 7
+and x14, x11, x11       # x14 = 15 & 15 = 15
+
+# --- Test 5: OR Instructions ---
+or x15, x11, x12        # x15 = 15 | 7 = 15
+or x16, x3, x0          # x16 = -5 | 0 = -5
+or x17, x4, x4          # x17 = 0 | 0 = 0
+
+# --- Test 6: STORE Instructions ---
+addi x18, x0, 100       # x18 = 100 (base address)
+sd x1, 0(x18)           # Store x1(10) at mem[100]
+sd x2, 8(x18)           # Store x2(20) at mem[108]
+sd x5, 16(x18)          # Store x5(30) at mem[116]
+sd x3, 24(x18)          # Store x3(-5) at mem[124]
+
+# --- Test 7: LOAD Instructions ---
+ld x19, 0(x18)          # x19 = mem[100] = 10
+add x0, x0, x0          # NOP (wait for memory)
+ld x20, 8(x18)          # x20 = mem[108] = 20
+add x0, x0, x0          # NOP (wait for memory)
+ld x21, 16(x18)         # x21 = mem[116] = 30
+add x0, x0, x0          # NOP (wait for memory)
+ld x22, 24(x18)         # x22 = mem[124] = -5
+add x0, x0, x0          # NOP (wait for memory)
+
+# --- Test 8: BEQ Branch Taken ---
+beq x1, x19, 8          # x1 == x19 (10 == 10), branch taken, skip next 2 instructions
+add x23, x0, x0         # SKIPPED (should not execute)
+add x24, x0, x0         # SKIPPED (should not execute)
+
+# --- Test 9: BEQ Branch Not Taken ---
+beq x1, x2, 4           # x1 != x2 (10 != 20), branch not taken
+add x25, x1, x2         # EXECUTED: x25 = 10 + 20 = 30
+
+# --- Test 10: Register Dependencies ---
+addi x26, x25, 5        # x26 = 30 + 5 = 35
+sub x27, x26, x25       # x27 = 35 - 30 = 5
+and x28, x26, x27       # x28 = 35 & 5 = 1
+or x29, x26, x27        # x29 = 35 | 5 = 39
+
+# --- Test 11: Zero Register Test ---
+add x30, x0, x26        # x30 = 0 + 35 = 35
+add x31, x29, x0        # x31 = 39 + 0 = 39
+
+# --- Test 12: Final Memory Operations ---
+addi x1, x0, 200        # x1 = 200 (new base)
+sd x30, 0(x1)           # Store x30(35) at mem[200]
+sd x31, 8(x1)           # Store x31(39) at mem[208]
+ld x2, 0(x1)            # x2 = mem[200] = 35
+add x0, x0, x0          # NOP (wait for memory)
+ld x3, 8(x1)            # x3 = mem[208] = 39
+add x0, x0, x0          # NOP (wait for memory)
+
+# --- End: Infinite Loop ---
+beq x0, x0, 0           # Infinite loop (always taken)
