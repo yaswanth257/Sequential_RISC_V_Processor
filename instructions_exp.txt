@@ -76,4 +76,4 @@ ld x3, 8(x1)            # x3 = mem[208] = 39
 add x0, x0, x0          # NOP (wait for memory)
 
 # --- End: Infinite Loop ---
-beq x0, x0, 0           # Infinite loop (always taken)
+# beq x0, x0, 0           # Infinite loop (always taken)

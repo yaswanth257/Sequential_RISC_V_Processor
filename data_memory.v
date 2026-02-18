@@ -35,10 +35,8 @@ always @(posedge clk) begin
             // Dump memory contents to file after each write
             $fclose(file_handle);
             file_handle = $fopen("data_mem.txt", "w");
-            for (i = 0; i < 1024; i = i + 8) begin
-                $fwrite(file_handle, "%02h%02h%02h%02h%02h%02h%02h%02h\n",
-                    datamem[i], datamem[i+1], datamem[i+2], datamem[i+3],
-                    datamem[i+4], datamem[i+5], datamem[i+6], datamem[i+7]);
+            for (i = 0; i < 1024; i = i + 1) begin
+                $fwrite(file_handle, "%02h\n", datamem[i]);
             end
             $fflush(file_handle);
         end 
