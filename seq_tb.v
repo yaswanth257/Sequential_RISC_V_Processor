@@ -46,7 +46,7 @@ module processor_tb;
         instr_desc[27] = "add x0, x0, x0          # NOP (wait for memory)";
         instr_desc[28] = "ld x22, 24(x18)         # x22 = mem[124] = -5";
         instr_desc[29] = "add x0, x0, x0          # NOP (wait for memory)";
-        instr_desc[30] = "beq x1, x19, 8          # x1 == x19 (10 == 10), branch taken, skip next 2 instructions";
+        instr_desc[30] = "beq x1, x19, 12          # x1 == x19 (10 == 10), branch taken, skip next 2 instructions";
         instr_desc[31] = "add x23, x0, x0         # SKIPPED (should not execute)";
         instr_desc[32] = "add x24, x0, x0         # SKIPPED (should not execute)";
         instr_desc[33] = "beq x1, x2, 4           # x1 != x2 (10 != 20), branch not taken";

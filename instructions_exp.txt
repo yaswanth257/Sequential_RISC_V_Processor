@@ -48,7 +48,7 @@ ld x22, 24(x18)         # x22 = mem[124] = -5
 add x0, x0, x0          # NOP (wait for memory)
 
 # --- Test 8: BEQ Branch Taken ---
-beq x1, x19, 8          # x1 == x19 (10 == 10), branch taken, skip next 2 instructions
+beq x1, x19, 12          # x1 == x19 (10 == 10), branch taken, skip next 2 instructions
 add x23, x0, x0         # SKIPPED (should not execute)
 add x24, x0, x0         # SKIPPED (should not execute)
 

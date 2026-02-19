@@ -25,7 +25,7 @@ module immediate_gen(
             
             // B-type branches
             7'b1100011: begin
-                imm = {{52{instr[31]}}, instr[7], instr[30:25], instr[11:8], 1'b0};
+                imm = {{53{instr[31]}}, instr[7], instr[30:25], instr[11:8]};
             end
             
             default: begin
