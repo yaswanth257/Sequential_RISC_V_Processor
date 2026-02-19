@@ -31,19 +31,20 @@ always @(posedge clk) begin
             datamem[address+5] <= write_data[23:16];
             datamem[address+6] <= write_data[15:8];
             datamem[address+7] <= write_data[7:0];
-
-            // Dump memory contents to file after each write
-            $fclose(file_handle);
-            file_handle = $fopen("data_mem.txt", "w");
-            for (i = 0; i < 1024; i = i + 1) begin
-                $fwrite(file_handle, "%02h\n", datamem[i]);
-            end
-            $fflush(file_handle);
         end 
+
         else if (MemRead) begin
             read_data <= {datamem[address], datamem[address+1], datamem[address+2], datamem[address+3],
                          datamem[address+4], datamem[address+5], datamem[address+6], datamem[address+7]};
         end
+
+        // Dump memory every cycle (check next cycle after sd for updated values)
+        $fclose(file_handle);
+        file_handle = $fopen("data_mem.txt", "w");
+        for (i = 0; i < 1024; i = i + 1) begin
+            $fwrite(file_handle, "%02h\n", datamem[i]);
+        end
+        $fflush(file_handle);
     end
 
 end

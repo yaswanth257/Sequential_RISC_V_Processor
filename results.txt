@@ -47,7 +47,7 @@ x01 = 0x000000000000000a (10)
 CYCLE 3 | Time: 51000 ns
 ========================================
 PC (next): 0xc (12)
-INSTRUCTION 2:                                                        addi x3, x0, -5         # x3 = -5
+INSTRUCTION 2:                                   addi x3, x0, -5         # x3 = -5 (0xFFFFFFFFFFFFFFFB)
 Machine Code: 0xffb00193
 
 --- Control Signals ---
@@ -90,7 +90,7 @@ x03 = 0xfffffffffffffffb (-5)
 CYCLE 5 | Time: 91000 ns
 ========================================
 PC (next): 0x14 (20)
-INSTRUCTION 4:                                                        add x5, x1, x2          # x5 = 30
+INSTRUCTION 4:                                              add x5, x1, x2          # x5 = 10 + 20 = 30
 Machine Code: 0x002082b3
 
 --- Control Signals ---
@@ -112,7 +112,7 @@ x03 = 0xfffffffffffffffb (-5)
 CYCLE 6 | Time: 111000 ns
 ========================================
 PC (next): 0x18 (24)
-INSTRUCTION 5:                                                         add x6, x1, x3          # x6 = 5
+INSTRUCTION 5:                                             add x6, x1, x3          # x6 = 10 + (-5) = 5
 Machine Code: 0x00308333
 
 --- Control Signals ---
@@ -135,7 +135,7 @@ x05 = 0x000000000000001e (30)
 CYCLE 7 | Time: 131000 ns
 ========================================
 PC (next): 0x1c (28)
-INSTRUCTION 6:                                              add x7, x0, x1          # x7 = 10 (test x0)
+INSTRUCTION 6:                                     add x7, x0, x1          # x7 = 0 + 10 = 10 (test x0)
 Machine Code: 0x001003b3
 
 --- Control Signals ---
@@ -159,7 +159,7 @@ x06 = 0x0000000000000005 (5)
 CYCLE 8 | Time: 151000 ns
 ========================================
 PC (next): 0x20 (32)
-INSTRUCTION 7:                                                        sub x8, x2, x1          # x8 = 10
+INSTRUCTION 7:                                              sub x8, x2, x1          # x8 = 20 - 10 = 10
 Machine Code: 0x40110433
 
 --- Control Signals ---
@@ -184,7 +184,7 @@ x07 = 0x000000000000000a (10)
 CYCLE 9 | Time: 171000 ns
 ========================================
 PC (next): 0x24 (36)
-INSTRUCTION 8:                                                       sub x9, x1, x2          # x9 = -10
+INSTRUCTION 8:                        sub x9, x1, x2          # x9 = 10 - 20 = -10 (0xFFFFFFFFFFFFFFF6)
 Machine Code: 0x402084b3
 
 --- Control Signals ---
@@ -210,7 +210,7 @@ x08 = 0x000000000000000a (10)
 CYCLE 10 | Time: 191000 ns
 ========================================
 PC (next): 0x28 (40)
-INSTRUCTION 9:                                          sub x10, x5, x5         # x10 = 0 (zero result)
+INSTRUCTION 9:                                sub x10, x5, x5         # x10 = 30 - 30 = 0 (zero result)
 Machine Code: 0x40528533
 
 --- Control Signals ---
@@ -237,7 +237,7 @@ x09 = 0xfffffffffffffff6 (-10)
 CYCLE 11 | Time: 211000 ns
 ========================================
 PC (next): 0x2c (44)
-INSTRUCTION 10:                                                       addi x11, x0, 15        # x11 = 15
+INSTRUCTION 10:                                              addi x11, x0, 15        # x11 = 15 (0b1111)
 Machine Code: 0x00f00593
 
 --- Control Signals ---
@@ -264,7 +264,7 @@ x09 = 0xfffffffffffffff6 (-10)
 CYCLE 12 | Time: 231000 ns
 ========================================
 PC (next): 0x30 (48)
-INSTRUCTION 11:                                                        addi x12, x0, 7         # x12 = 7
+INSTRUCTION 11:                                              addi x12, x0, 7         # x12 = 7  (0b0111)
 Machine Code: 0x00700613
 
 --- Control Signals ---
@@ -292,7 +292,7 @@ x11 = 0x000000000000000f (15)
 CYCLE 13 | Time: 251000 ns
 ========================================
 PC (next): 0x34 (52)
-INSTRUCTION 12:                                                        and x13, x11, x12       # x13 = 7
+INSTRUCTION 12:                                               and x13, x11, x12       # x13 = 15 & 7 = 7
 Machine Code: 0x00c5f6b3
 
 --- Control Signals ---
@@ -321,7 +321,7 @@ x12 = 0x0000000000000007 (7)
 CYCLE 14 | Time: 271000 ns
 ========================================
 PC (next): 0x38 (56)
-INSTRUCTION 13:                                                       and x14, x11, x11       # x14 = 15
+INSTRUCTION 13:                                             and x14, x11, x11       # x14 = 15 & 15 = 15
 Machine Code: 0x00b5f733
 
 --- Control Signals ---
@@ -351,7 +351,7 @@ x13 = 0x0000000000000007 (7)
 CYCLE 15 | Time: 291000 ns
 ========================================
 PC (next): 0x3c (60)
-INSTRUCTION 14:                                                       or x15, x11, x12        # x15 = 15
+INSTRUCTION 14:                                              or x15, x11, x12        # x15 = 15 | 7 = 15
 Machine Code: 0x00c5e7b3
 
 --- Control Signals ---
@@ -382,7 +382,7 @@ x14 = 0x000000000000000f (15)
 CYCLE 16 | Time: 311000 ns
 ========================================
 PC (next): 0x40 (64)
-INSTRUCTION 15:                                                       or x16, x3, x0          # x16 = -5
+INSTRUCTION 15:                                              or x16, x3, x0          # x16 = -5 | 0 = -5
 Machine Code: 0x0001e833
 
 --- Control Signals ---
@@ -414,7 +414,7 @@ x15 = 0x000000000000000f (15)
 CYCLE 17 | Time: 331000 ns
 ========================================
 PC (next): 0x44 (68)
-INSTRUCTION 16:                                                        or x17, x4, x4          # x17 = 0
+INSTRUCTION 16:                                                or x17, x4, x4          # x17 = 0 | 0 = 0
 Machine Code: 0x004268b3
 
 --- Control Signals ---
@@ -480,7 +480,7 @@ x16 = 0xfffffffffffffffb (-5)
 CYCLE 19 | Time: 371000 ns
 ========================================
 PC (next): 0x4c (76)
-INSTRUCTION 18:                                           sd x1, 0(x18)           # Store 10 at mem[100]
+INSTRUCTION 18:                                       sd x1, 0(x18)           # Store x1(10) at mem[100]
 Machine Code: 0x00193023
 
 --- Control Signals ---
@@ -517,7 +517,7 @@ x18 = 0x0000000000000064 (100)
 CYCLE 20 | Time: 391000 ns
 ========================================
 PC (next): 0x50 (80)
-INSTRUCTION 19:                                           sd x2, 8(x18)           # Store 20 at mem[108]
+INSTRUCTION 19:                                       sd x2, 8(x18)           # Store x2(20) at mem[108]
 Machine Code: 0x00293423
 
 --- Control Signals ---
@@ -554,7 +554,7 @@ x18 = 0x0000000000000064 (100)
 CYCLE 21 | Time: 411000 ns
 ========================================
 PC (next): 0x54 (84)
-INSTRUCTION 20:                                           sd x5, 16(x18)          # Store 30 at mem[116]
+INSTRUCTION 20:                                       sd x5, 16(x18)          # Store x5(30) at mem[116]
 Machine Code: 0x00593823
 
 --- Control Signals ---
@@ -591,7 +591,7 @@ x18 = 0x0000000000000064 (100)
 CYCLE 22 | Time: 431000 ns
 ========================================
 PC (next): 0x58 (88)
-INSTRUCTION 21:                                           sd x3, 24(x18)          # Store -5 at mem[124]
+INSTRUCTION 21:                                       sd x3, 24(x18)          # Store x3(-5) at mem[124]
 Machine Code: 0x00393c23
 
 --- Control Signals ---
@@ -628,7 +628,7 @@ x18 = 0x0000000000000064 (100)
 CYCLE 23 | Time: 451000 ns
 ========================================
 PC (next): 0x5c (92)
-INSTRUCTION 22:                                                       ld x19, 0(x18)          # x19 = 10
+INSTRUCTION 22:                                            ld x19, 0(x18)          # x19 = mem[100] = 10
 Machine Code: 0x00093983
 
 --- Control Signals ---
@@ -665,7 +665,7 @@ x18 = 0x0000000000000064 (100)
 CYCLE 24 | Time: 471000 ns
 ========================================
 PC (next): 0x60 (96)
-INSTRUCTION 23:                                                       ld x20, 8(x18)          # x20 = 20
+INSTRUCTION 23:                                          add x0, x0, x0          # NOP (wait for memory)
 Machine Code: 0x00000033
 
 --- Control Signals ---
@@ -699,7 +699,7 @@ x18 = 0x0000000000000064 (100)
 CYCLE 25 | Time: 491000 ns
 ========================================
 PC (next): 0x64 (100)
-INSTRUCTION 24:                                                       ld x21, 16(x18)         # x21 = 30
+INSTRUCTION 24:                                            ld x20, 8(x18)          # x20 = mem[108] = 20
 Machine Code: 0x00893a03
 
 --- Control Signals ---
@@ -736,7 +736,7 @@ x18 = 0x0000000000000064 (100)
 CYCLE 26 | Time: 511000 ns
 ========================================
 PC (next): 0x68 (104)
-INSTRUCTION 25:                                                       ld x22, 24(x18)         # x22 = -5
+INSTRUCTION 25:                                          add x0, x0, x0          # NOP (wait for memory)
 Machine Code: 0x00000033
 
 --- Control Signals ---
@@ -771,7 +771,7 @@ x20 = 0x000000000000000a (10)
 CYCLE 27 | Time: 531000 ns
 ========================================
 PC (next): 0x6c (108)
-INSTRUCTION 26:                             beq x1, x19, 8          # BRANCH TAKEN (skip 2 instructions)
+INSTRUCTION 26:                                            ld x21, 16(x18)         # x21 = mem[116] = 30
 Machine Code: 0x01093a83
 
 --- Control Signals ---
@@ -809,7 +809,7 @@ x20 = 0x000000000000000a (10)
 CYCLE 28 | Time: 551000 ns
 ========================================
 PC (next): 0x70 (112)
-INSTRUCTION 27:                                                        add x23, x0, x0         # SKIPPED
+INSTRUCTION 27:                                          add x0, x0, x0          # NOP (wait for memory)
 Machine Code: 0x00000033
 
 --- Control Signals ---
@@ -845,7 +845,7 @@ x21 = 0x0000000000000014 (20)
 CYCLE 29 | Time: 571000 ns
 ========================================
 PC (next): 0x74 (116)
-INSTRUCTION 28:                                                        add x24, x0, x0         # SKIPPED
+INSTRUCTION 28:                                            ld x22, 24(x18)         # x22 = mem[124] = -5
 Machine Code: 0x01893b03
 
 --- Control Signals ---
@@ -884,7 +884,7 @@ x21 = 0x0000000000000014 (20)
 CYCLE 30 | Time: 591000 ns
 ========================================
 PC (next): 0x78 (120)
-INSTRUCTION 29:                                               beq x1, x2, 4           # BRANCH NOT TAKEN
+INSTRUCTION 29:                                          add x0, x0, x0          # NOP (wait for memory)
 Machine Code: 0x00000033
 
 --- Control Signals ---
@@ -921,7 +921,7 @@ x22 = 0x000000000000001e (30)
 CYCLE 31 | Time: 611000 ns
 ========================================
 PC (next): 0x7c (124)
-INSTRUCTION 30:                                                       add x25, x1, x2         # x25 = 30
+INSTRUCTION 30:   beq x1, x19, 8          # x1 == x19 (10 == 10), branch taken, skip next 2 instructions
 Machine Code: 0x01308463
 
 --- Control Signals ---
