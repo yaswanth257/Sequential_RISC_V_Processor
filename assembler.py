@@ -164,29 +164,55 @@ print("instructions.txt generated (BIG-ENDIAN).")
 
 
 # Step 3: Update seq_tb.v automatically
+num_instr = len(assembly_lines)
+max_cycles = num_instr + 10  # extra margin for branches, settling, etc.
+
 with open("seq_tb.v", "r") as f:
     tb_lines = f.readlines()
 
 new_tb_lines = []
 instr_index = 0
+inside_instr_desc_block = False
 
 for line in tb_lines:
 
+    # Update instr_desc array declaration size
+    m = re.match(r'(\s*reg\s+\[700:0\]\s+instr_desc\s+\[0:)\d+(\];)', line)
+    if m:
+        new_tb_lines.append(f'{m.group(1)}{num_instr - 1}{m.group(2)}\n')
+        continue
+
+    # Update the bounds check: "< N" in the instruction display condition
+    m = re.match(r'(.*\(uut\.pc_current-4\)/4\s*<\s*)\d+(.*)', line)
+    if m:
+        new_tb_lines.append(f'{m.group(1)}{num_instr}{m.group(2)}\n')
+        continue
+
+    # Update cycle limit: "cycle_count >= N"
+    m = re.match(r'(\s*if\s*\(cycle_count\s*>=\s*)\d+(\).*)', line)
+    if m:
+        new_tb_lines.append(f'{m.group(1)}{max_cycles}{m.group(2)}\n')
+        continue
+
+    # Update the "stopped after N cycles" display message
+    # (this uses the variable cycle_count so no number to update)
+
+    # Replace instr_desc assignment lines
     if re.match(r'\s*instr_desc\[\d+\]\s*=', line):
-
-        if instr_index < len(assembly_lines):
-            new_line = f'        instr_desc[{instr_index}] = "{assembly_lines[instr_index]}";\n'
-        else:
-            new_line = f'        instr_desc[{instr_index}] = "INVALID";\n'
-
-        new_tb_lines.append(new_line)
-        instr_index += 1
+        if not inside_instr_desc_block:
+            inside_instr_desc_block = True
+            # Write all new instr_desc lines
+            for idx, asm_line in enumerate(assembly_lines):
+                new_tb_lines.append(f'        instr_desc[{idx}] = "{asm_line}";\n')
+        # Skip all old instr_desc lines (whether we have more or fewer now)
+        continue
 
     else:
+        inside_instr_desc_block = False
         new_tb_lines.append(line)
 
 with open("seq_tb.v", "w") as f:
     f.writelines(new_tb_lines)
 
-print("seq_tb.v updated automatically with instruction descriptions.")
+print(f"seq_tb.v updated: {num_instr} instructions, max {max_cycles} cycles.")
 print("All tasks completed successfully.")
