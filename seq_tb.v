@@ -7,7 +7,7 @@ module processor_tb;
     integer i;
     
     // Instruction descriptions array - expanded for comprehensive test
-    reg [700:0] instr_desc [0:43];
+    reg [700:0] instr_desc [0:47];
     
     processor uut(
         .clk(clk),
@@ -60,6 +60,10 @@ module processor_tb;
         instr_desc[41] = "addi x1, x0, 200        # x1 = 200 (new base)";
         instr_desc[42] = "sd x30, 0(x1)           # Store x30(35) at mem[200]";
         instr_desc[43] = "sd x31, 8(x1)           # Store x31(39) at mem[208]";
+        instr_desc[44] = "ld x2, 0(x1)            # x2 = mem[200] = 35";
+        instr_desc[45] = "add x0, x0, x0          # NOP (wait for memory)";
+        instr_desc[46] = "ld x3, 8(x1)            # x3 = mem[208] = 39";
+        instr_desc[47] = "add x0, x0, x0          # NOP (wait for memory)";
         
         cycle_count = 0;
         clk = 0;
@@ -91,7 +95,7 @@ module processor_tb;
             // Display instruction being executed (from previous PC)
             // Since instruction fetch is synchronous, the instruction signal contains
             // the instruction from PC-4
-            if ((uut.pc_current-4)/4 < 44 && uut.pc_current >= 4) begin
+            if ((uut.pc_current-4)/4 < 48 && uut.pc_current >= 4) begin
                 $display("INSTRUCTION %0d: %s", (uut.pc_current-4)/4, instr_desc[(uut.pc_current-4)/4]);
             end else if (uut.pc_current < 4) begin
                 $display("INSTRUCTION: [Initial cycle]");
@@ -134,7 +138,7 @@ module processor_tb;
             $display("\n");
             
             // Stop simulation after reasonable number of cycles or infinite loop detection
-            if (cycle_count >= 50) begin
+            if (cycle_count >= 58) begin
                 $display("========================================");
                 $display("Simulation stopped after %0d cycles", cycle_count);
                 $display("========================================\n");

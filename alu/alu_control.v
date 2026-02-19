@@ -19,7 +19,7 @@ module alu_control(
             end
             
             2'b10: begin
-                // R-type or I-type
+                // R-type and I-type (addi)
                 case (funct3)
                     3'b000: begin
                         // ADD or SUB based on funct7_bit
