@@ -18,7 +18,7 @@ module control(
     assign MemWrite=store;
     or(ALUSrc,I,load,store);
     or(RegWrite,R,I,load);
-    or(ALUOp[1],R,I);
+    assign ALUOp[1]=R;
     assign ALUOp[0]=branch;
 
 endmodule

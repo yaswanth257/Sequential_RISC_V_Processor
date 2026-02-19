@@ -8,7 +8,7 @@ module alu_control(
     always @(*) begin
         case (ALUOp)
             2'b00: begin
-                // (ld, sd)
+                // (ld, sd) addi also
                 // ADD for address calc
                 ALUControl = 4'b0000;
             end
@@ -19,7 +19,7 @@ module alu_control(
             end
             
             2'b10: begin
-                // R-type and I-type (addi)
+                // R-type 
                 case (funct3)
                     3'b000: begin
                         // ADD or SUB based on funct7_bit
