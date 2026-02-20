@@ -7,63 +7,39 @@ module processor_tb;
     integer i;
     
     // Instruction descriptions array - expanded for comprehensive test
-    reg [700:0] instr_desc [0:47];
+    reg [700:0] instr_desc [0:23];
     
     processor uut(
         .clk(clk),
         .reset(reset)
     );
 
-    initial begin
+    initial begin 
         // Initialize instruction descriptions for comprehensive test
-        instr_desc[0] = "addi x1, x0, 10         # x1 = 10";
-        instr_desc[1] = "addi x2, x0, 20         # x2 = 20";
-        instr_desc[2] = "addi x3, x0, -5         # x3 = -5 (0xFFFFFFFFFFFFFFFB)";
-        instr_desc[3] = "addi x4, x0, 0          # x4 = 0";
-        instr_desc[4] = "add x5, x1, x2          # x5 = 10 + 20 = 30";
-        instr_desc[5] = "add x6, x1, x3          # x6 = 10 + (-5) = 5";
-        instr_desc[6] = "add x7, x0, x1          # x7 = 0 + 10 = 10 (test x0)";
-        instr_desc[7] = "sub x8, x2, x1          # x8 = 20 - 10 = 10";
-        instr_desc[8] = "sub x9, x1, x2          # x9 = 10 - 20 = -10 (0xFFFFFFFFFFFFFFF6)";
-        instr_desc[9] = "sub x10, x5, x5         # x10 = 30 - 30 = 0 (zero result)";
-        instr_desc[10] = "addi x11, x0, 15        # x11 = 15 (0b1111)";
-        instr_desc[11] = "addi x12, x0, 7         # x12 = 7  (0b0111)";
-        instr_desc[12] = "and x13, x11, x12       # x13 = 15 & 7 = 7";
-        instr_desc[13] = "and x14, x11, x11       # x14 = 15 & 15 = 15";
-        instr_desc[14] = "or x15, x11, x12        # x15 = 15 | 7 = 15";
-        instr_desc[15] = "or x16, x3, x0          # x16 = -5 | 0 = -5";
-        instr_desc[16] = "or x17, x4, x4          # x17 = 0 | 0 = 0";
-        instr_desc[17] = "addi x18, x0, 100       # x18 = 100 (base address)";
-        instr_desc[18] = "sd x1, 0(x18)           # Store x1(10) at mem[100]";
-        instr_desc[19] = "sd x2, 8(x18)           # Store x2(20) at mem[108]";
-        instr_desc[20] = "sd x5, 16(x18)          # Store x5(30) at mem[116]";
-        instr_desc[21] = "sd x3, 24(x18)          # Store x3(-5) at mem[124]";
-        instr_desc[22] = "ld x19, 0(x18)          # x19 = mem[100] = 10";
-        instr_desc[23] = "add x0, x0, x0          # NOP (wait for memory)";
-        instr_desc[24] = "ld x20, 8(x18)          # x20 = mem[108] = 20";
-        instr_desc[25] = "add x0, x0, x0          # NOP (wait for memory)";
-        instr_desc[26] = "ld x21, 16(x18)         # x21 = mem[116] = 30";
-        instr_desc[27] = "add x0, x0, x0          # NOP (wait for memory)";
-        instr_desc[28] = "ld x22, 24(x18)         # x22 = mem[124] = -5";
-        instr_desc[29] = "add x0, x0, x0          # NOP (wait for memory)";
-        instr_desc[30] = "beq x1, x19, 12          # x1 == x19 (10 == 10), branch taken, skip next 2 instructions";
-        instr_desc[31] = "add x23, x0, x0         # SKIPPED (should not execute)";
-        instr_desc[32] = "add x24, x0, x0         # SKIPPED (should not execute)";
-        instr_desc[33] = "beq x1, x2, 4           # x1 != x2 (10 != 20), branch not taken";
-        instr_desc[34] = "add x25, x1, x2         # EXECUTED: x25 = 10 + 20 = 30";
-        instr_desc[35] = "addi x26, x25, 5        # x26 = 30 + 5 = 35";
-        instr_desc[36] = "sub x27, x26, x25       # x27 = 35 - 30 = 5";
-        instr_desc[37] = "and x28, x26, x27       # x28 = 35 & 5 = 1";
-        instr_desc[38] = "or x29, x26, x27        # x29 = 35 | 5 = 39";
-        instr_desc[39] = "add x30, x0, x26        # x30 = 0 + 35 = 35";
-        instr_desc[40] = "add x31, x29, x0        # x31 = 39 + 0 = 39";
-        instr_desc[41] = "addi x1, x0, 200        # x1 = 200 (new base)";
-        instr_desc[42] = "sd x30, 0(x1)           # Store x30(35) at mem[200]";
-        instr_desc[43] = "sd x31, 8(x1)           # Store x31(39) at mem[208]";
-        instr_desc[44] = "ld x2, 0(x1)            # x2 = mem[200] = 35";
-        instr_desc[45] = "add x0, x0, x0          # NOP (wait for memory)";
-        instr_desc[46] = "ld x3, 8(x1)            # x3 = mem[208] = 39";
-        instr_desc[47] = "add x0, x0, x0          # NOP (wait for memory)";
+        instr_desc[0] = "addi x2, x0, 5          # x2 = 5";
+        instr_desc[1] = "addi x3, x0, 10         # x3 = 10";
+        instr_desc[2] = "add x1, x2, x3          # x1 = x2 + x3 = 15";
+        instr_desc[3] = "sub x2, x2, x3          # x2 = x2 - x3 = -5";
+        instr_desc[4] = "and x4, x3, x3          # x4 = x3 & x3 = 10";
+        instr_desc[5] = "and x5, x3, x4          # x5 = x3 & x4 = 10";
+        instr_desc[6] = "or x6, x2, x4           # x6 = x2 | x4 = -5";
+        instr_desc[7] = "or x7, x2, x3           # x7 = x2 | x3 = -5";
+        instr_desc[8] = "sd x1, 0(x5)            # x1 is stored at memory address x5 + 0 (10 + 0 = 10)";
+        instr_desc[9] = "ld x10, 0(x5)           # x10 = memory[x5 + 0] = memory[10] = 15";
+        instr_desc[10] = "sd x6, 24(x5)            # x6 is stored at memory address x5 + 24 (10 + 24 = 34)";
+        instr_desc[11] = "ld x11, 24(x5)           # x11 = memory[x5 + 24] = memory[34] = -5";
+        instr_desc[12] = "beq x4, x5, 12          # if x4 == x5, branch to PC + 12 (so skip the next two instructions)";
+        instr_desc[13] = "beq x0, x1, 0           # if x0 == x0, branch to PC + 0 (infinite loop) not executed bcz of beq";
+        instr_desc[14] = "sub x13, x1, x2        # not executed bcz of beq";
+        instr_desc[15] = "add x14, x1, x10        # x14 = x1 + x10 = 30";
+        instr_desc[16] = "addi x14, x1, 20        # x14 = x1 + 20 = 35";
+        instr_desc[17] = "add x15, x13, x14       # x15 = x13 + x14 = 35";
+        instr_desc[18] = "sub x16, x15, x2        # x16 = x15 - x2 = 40";
+        instr_desc[19] = "and x17, x15, x16       # x17 = x15 & x16 = 32";
+        instr_desc[20] = "or x18, x2, x16         # x18 = x2 | x16 = -5";
+        instr_desc[21] = "sd x15, 16(x5)          # store x15 at memory[x5 + 16] = memory[26]";
+        instr_desc[22] = "ld x19, 16(x5)          # x19 = memory[x5 + 16] = memory[26] = 35";
+        instr_desc[23] = "beq x13, x19, 8         # if x13 == x19, not executed bcz x19 is 35 and x13 is 0";
         
         cycle_count = 0;
         clk = 0;
@@ -90,15 +66,14 @@ module processor_tb;
             $display("========================================");
             $display("CYCLE %0d | Time: %0t ns", cycle_count, $time);
             $display("========================================");
-            $display("PC (next): 0x%0h (%0d)", uut.pc_current, uut.pc_current);
+            $display("PC (current): 0x%0h (%0d)", uut.pc_current, uut.pc_current);
             
-            // Display instruction being executed (from previous PC)
-            // Since instruction fetch is synchronous, the instruction signal contains
-            // the instruction from PC-4
-            if ((uut.pc_current-4)/4 < 48 && uut.pc_current >= 4) begin
-                $display("INSTRUCTION %0d: %s", (uut.pc_current-4)/4, instr_desc[(uut.pc_current-4)/4]);
-            end else if (uut.pc_current < 4) begin
-                $display("INSTRUCTION: [Initial cycle]");
+            // instruction_mem is COMBINATIONAL — instruction always matches pc_current.
+            // So the executing instruction index is simply pc_current/4.
+            // Register file shows state written by the PREVIOUS instruction
+            // (current instruction's write happens at end of this posedge).
+            if (uut.pc_current/4 < 24) begin
+                $display("INSTRUCTION %0d: %s", uut.pc_current/4, instr_desc[uut.pc_current/4]);
             end else begin
                 $display("INSTRUCTION: [Program Counter beyond instruction range]");
             end
@@ -138,7 +113,7 @@ module processor_tb;
             $display("\n");
             
             // Stop simulation after reasonable number of cycles or infinite loop detection
-            if (cycle_count >= 58) begin
+            if (cycle_count >= 34) begin
                 $display("========================================");
                 $display("Simulation stopped after %0d cycles", cycle_count);
                 $display("========================================\n");
@@ -148,4 +123,3 @@ module processor_tb;
     end
 
 endmodule
-

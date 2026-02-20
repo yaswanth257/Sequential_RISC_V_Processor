@@ -65,24 +65,6 @@ module mux32x1(
     mux2to1 mux2(.sel(select[4]), .in0(w0), .in1(w1), .out(out));
 endmodule
 
-module mux32to1x64(
-    input wire [4:0] select,
-    input wire [63:0] in [31:0],
-    output wire [63:0] out
-);
-
-    genvar i,j;
-    generate
-        for (i = 0; i < 64; i = i + 1) begin : mux_loop
-            wire [31:0] in_bit;
-            for (j = 0; j < 32; j = j + 1) begin
-                assign in_bit[j] = in[j][i];
-            end
-            mux32x1 mux(.select(select), .in(in_bit), .out(out[i]));
-        end
-    endgenerate
-
-endmodule
 
 module muxlayer64(
     input [63:0] in0,
@@ -101,70 +83,4 @@ generate
         );
     end
 endgenerate
-endmodule
-
-module demux1to2(
-    input wire sel,
-    input wire in,
-    output wire [1:0] out
-);
-
-    wire w1;
-
-    not (w1, sel);
-    and (out[0], w1, in);
-    and (out[1], sel, in);
-
-endmodule
-
-module demux1to4(
-    input wire [1:0] select,
-    input wire in,
-    output wire [3:0] out
-);
-
-    wire [1:0] w;
-    demux1to2 d0(.sel(select[1]), .in(in), .out(w));
-    demux1to2 d1(.sel(select[0]), .in(w[0]), .out(out[1:0]));
-    demux1to2 d2(.sel(select[0]), .in(w[1]), .out(out[3:2]));
-
-endmodule
-
-module demux1to8(
-    input wire [2:0] select,
-    input wire in,
-    output wire [7:0] out
-);
-
-    wire [1:0] w;
-    demux1to2 d0(.sel(select[2]), .in(in), .out(w));
-    demux1to4 d1(.select(select[1:0]), .in(w[0]), .out(out[3:0]));
-    demux1to4 d2(.select(select[1:0]), .in(w[1]), .out(out[7:4]));
-
-endmodule
-
-module demux1to16(
-    input wire [3:0] select,
-    input wire in,
-    output wire [15:0] out
-);
-
-    wire [1:0] w;
-    demux1to2 d0(.sel(select[3]), .in(in), .out(w));
-    demux1to8 d1(.select(select[2:0]), .in(w[0]), .out(out[7:0]));
-    demux1to8 d2(.select(select[2:0]), .in(w[1]), .out(out[15:8]));
-
-endmodule
-
-module demux1to32(
-    input wire [4:0] select,
-    input wire in,
-    output wire [31:0] out
-);
-
-    wire [1:0] w;
-    demux1to2 d0(.sel(select[4]), .in(in), .out(w));
-    demux1to16 d1(.select(select[3:0]), .in(w[0]), .out(out[15:0]));
-    demux1to16 d2(.select(select[3:0]), .in(w[1]), .out(out[31:16]));
-
 endmodule

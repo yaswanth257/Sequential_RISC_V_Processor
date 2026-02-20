@@ -182,13 +182,13 @@ for line in tb_lines:
         new_tb_lines.append(f'{m.group(1)}{num_instr - 1}{m.group(2)}\n')
         continue
 
-    # Update the bounds check: "< N" in the instruction display condition
-    m = re.match(r'(.*\(uut\.pc_current-4\)/4\s*<\s*)\d+(.*)', line)
+    # Update instruction display bound check
+    m = re.match(r'(.*uut\.pc_current\s*/\s*4\s*<\s*)\d+(.*)', line)
     if m:
         new_tb_lines.append(f'{m.group(1)}{num_instr}{m.group(2)}\n')
         continue
 
-    # Update cycle limit: "cycle_count >= N"
+    # Update cycle limit
     m = re.match(r'(\s*if\s*\(cycle_count\s*>=\s*)\d+(\).*)', line)
     if m:
         new_tb_lines.append(f'{m.group(1)}{max_cycles}{m.group(2)}\n')
