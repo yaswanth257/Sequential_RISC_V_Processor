@@ -48,8 +48,28 @@ module processor_tb;
         $display("\n========================================");
         $display("   RISC-V PROCESSOR SIMULATION START");
         $display("========================================\n");
-        #1; // Hold reset for 20 time units
-        reset = 0; // Release reset
+
+        // At t=0: reset=1, pc_reg=0, instruction mem combinatorially shows instr 0
+        #1; // let signals settle with reset high
+        reset = 0; // Release reset — instruction mem now shows real instr 0 (no longer gated by reset)
+        #1; // let combinational signals settle after reset=0
+        $display("========================================");
+        $display("CYCLE 0 | Time: %0t ns", $time);
+        $display("========================================");
+        $display("PC (current): 0x%0h (%0d)", uut.pc_current, uut.pc_current);
+        $display("INSTRUCTION 0: %s", instr_desc[0]);
+        $display("Machine Code: 0x%h", uut.instruction);
+        $display("\n--- Control Signals ---");
+        $display("Branch=%b MemRead=%b MemtoReg=%b MemWrite=%b ALUSrc=%b RegWrite=%b ALUOp=%b",
+                 uut.Branch, uut.MemRead, uut.MemtoReg, uut.MemWrite, uut.ALUSrc, uut.RegWrite, uut.ALUOp);
+        $display("ALU Opcode: 0x%h, Zero Flag: %b", uut.alu_opcode, uut.zero_flag);
+        $display("\n--- ALU Information ---");
+        $display("ALU Input A: 0x%h (%0d)", uut.alu_unit.a, $signed(uut.alu_unit.a));
+        $display("ALU Input B: 0x%h (%0d)", uut.alu_unit.b, $signed(uut.alu_unit.b));
+        $display("ALU Result:  0x%h (%0d)", uut.alu_result, $signed(uut.alu_result));
+        $display("\n--- Register File (Non-Zero) ---");
+        $display("(all zero - first instruction not yet written)\n");
+        // first posedge clk at t=10 will execute instr 0 and advance PC to 4
 
 
     end

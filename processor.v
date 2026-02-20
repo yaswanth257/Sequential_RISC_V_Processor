@@ -150,7 +150,7 @@ data_memory data_mem(
     .reset(reset),
     .MemRead(MemRead), //control signal for load instructions
     .MemWrite(MemWrite), //control signal for store instructions
-    .address(alu_result), //connected to ALU result
+    .address(alu_result[9:0]),   // truncate to 10-bit address bus (1024 byte space)
     .write_data(register_read_data2), //connected to register file output for store instructions
     .read_data(data_memory_read_data) //connected to register file write data input for load instructions
 );

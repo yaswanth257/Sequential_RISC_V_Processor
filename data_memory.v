@@ -1,6 +1,6 @@
 module data_memory(
     input wire clk, reset, MemWrite, MemRead,
-    input wire [63:0] address, 
+    input wire [9:0] address,
     input wire [63:0] write_data,
     output reg [63:0] read_data
 );
