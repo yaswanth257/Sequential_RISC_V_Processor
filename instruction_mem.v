@@ -9,7 +9,11 @@ module instruction_mem(
 
     reg [7:0] mem [0:`IMEM_SIZE-1];
 
+    integer i;
     initial begin
+        for (i = 0; i < `IMEM_SIZE; i = i + 1)
+            mem[i] = 8'd0;
+        // Then load instructions from file (leftover bytes remain zero)
         $readmemh("instructions.txt", mem);
     end
 
