@@ -16,9 +16,6 @@ always #5 clk = ~clk;
 initial begin
     clk = 0;
     reset = 1;
-
-    // Finish reset BEFORE the first posedge (at t=5).
-    // This prevents `register.v` from counting an extra reset-cycle.
     #1 reset = 0;
 end
 
