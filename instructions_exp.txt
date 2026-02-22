@@ -10,15 +10,6 @@ sd x1, 0(x5)            # x1 is stored at memory address x5 + 0 (10 + 0 = 10)
 ld x10, 0(x5)           # x10 = memory[x5 + 0] = memory[10] = 15
 sd x6, 24(x5)            # x6 is stored at memory address x5 + 24 (10 + 24 = 34)
 ld x11, 24(x5)           # x11 = memory[x5 + 24] = memory[34] = -5
-beq x4, x5, 12          # if x4 == x5, branch to PC + 12 (so skip the next two instructions)
-beq x0, x1, 0           # if x0 == x0, branch to PC + 0 (infinite loop) not executed bcz of beq
-sub x13, x1, x2        # not executed bcz of beq
-add x14, x1, x10        # x14 = x1 + x10 = 30
-addi x14, x1, 20        # x14 = x1 + 20 = 35
-add x15, x13, x14       # x15 = x13 + x14 = 35
-sub x16, x15, x2        # x16 = x15 - x2 = 40
-and x17, x15, x16       # x17 = x15 & x16 = 32
-or x18, x2, x16         # x18 = x2 | x16 = -5
-sd x15, 16(x5)          # store x15 at memory[x5 + 16] = memory[26]
-ld x19, 16(x5)          # x19 = memory[x5 + 16] = memory[26] = 35
-beq x13, x19, 8         # if x13 == x19, not executed bcz x19 is 35 and x13 is 0
+beq x4, x5, 8           # if x4 == x5, branch to PC + 8 (so skip the next instruction)
+beq x0, x0, 0           # if x0 == x0, branch to PC + 0 (infinite loop)
+add x13, x1, x10        # x13 = x1 + x10 = 30

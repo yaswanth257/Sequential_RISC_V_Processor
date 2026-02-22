@@ -2,7 +2,6 @@
 
 module instruction_mem(
     input wire clk,
-    input wire reset,
     input wire [63:0] address,
     output wire [31:0] instr
 );
@@ -19,7 +18,6 @@ module instruction_mem(
 
     // for a given address, it reads 4 bytes from the instruction memory 1byte per line/address
     // Combinational/async read instruction always reflects current address
-    assign instr = reset ? 32'd0 :
-                   {mem[address], mem[address+1], mem[address+2], mem[address+3]};
+    assign instr = {mem[address], mem[address+1], mem[address+2], mem[address+3]};
 
 endmodule

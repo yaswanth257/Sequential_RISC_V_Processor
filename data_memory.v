@@ -2,7 +2,7 @@ module data_memory(
     input wire clk, reset, MemWrite, MemRead,
     input wire [9:0] address,
     input wire [63:0] write_data,
-    output reg [63:0] read_data
+    output wire [63:0] read_data
 );
 
 reg [7:0] datamem[0:1023];
@@ -10,8 +10,8 @@ integer i;
 
 integer file_handle = 0;
 
-always @(posedge clk) begin
-    if(reset) begin
+always @(posedge clk or posedge reset) begin
+    if (reset) begin
         for(i=0;i<1024;i=i+1)begin
             datamem[i]<=8'd0;
         end
@@ -41,13 +41,7 @@ always @(posedge clk) begin
 
 end
 
-// Combinational read  data available in the same cycle for register write back
-always @(*) begin
-    if (MemRead)
-        read_data = {datamem[address], datamem[address+1], datamem[address+2], datamem[address+3],
-                     datamem[address+4], datamem[address+5], datamem[address+6], datamem[address+7]};
-    else
-        read_data = 64'd0;
-end
-
+assign read_data = MemRead ? {datamem[address], datamem[address+1], datamem[address+2], datamem[address+3],
+                     datamem[address+4], datamem[address+5], datamem[address+6], datamem[address+7]} :
+                     64'd0;
 endmodule

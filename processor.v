@@ -58,7 +58,6 @@ wire [31:0] instruction; //instruction memory output wire
 
 instruction_mem instruction_memory(
     .clk(clk),
-    .reset(reset),
     .address(pc_current),
     .instr(instruction) 
 );
