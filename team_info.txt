@@ -1,6 +1,3 @@
-Team number - 24
-Team Name - Dooms Day
-
-2024102005 - Rithik Reddy Palla
-2024102012 - G Yaswanth Vardhan
-2024102014 - Chanda Akshay Kumar
+2024102005 
+2024102012
+2024102014
